@@ -73,6 +73,24 @@ static void feed(const char *instance, unsigned mask, ULONG ttl, UBYTE ip)
 {
     feed_records(instance, mask, ttl, ip, 1);
 }
+
+#ifdef MDNS_SUBTYPE_CORE
+static void feed_subtype(const char *subtype, const char *instance, ULONG ttl)
+{
+    char owner[160];
+    size_t at = 12, len;
+
+    memset(packet, 0, sizeof(packet));
+    put16(packet + 2, 0x8400);
+    put16(packet + 6, 1);
+    len = key(data, 0, instance, 0);
+    snprintf(owner, sizeof(owner), "%s._sub.%s", subtype, feed_type);
+    at = record(packet, at, owner, DNS_TYPE_PTR, DNS_CLASS_IN, ttl,
+        data, len);
+    mdnsHandlePacket(&md, packet, at, 0xcb007101, 5353);
+    mdnsDiscoveryTick(&md);
+}
+#endif
 static LONG call(struct MDNSIPCMsg *msg, UWORD command, APTR ref, ULONG ownerID, ULONG epoch)
 {
     msg->mi_Command = command; msg->mi_Handle = ref;
@@ -105,6 +123,12 @@ static void init(void)
 {
     ticks = 5000; live_task_id = 1; packets = 0; feed_type = "_midi2._udp.local";
     setup(&md, 0); md.md_DaemonID = 77;
+    mdnsRegFree(&md);
+}
+static void init_local(void)
+{
+    ticks = 5000; live_task_id = 1; packets = 0; feed_type = "_midi2._udp.local";
+    setup(&md, 60); md.md_DaemonID = 77;
 }
 static void finish(void)
 {
@@ -393,6 +417,77 @@ static void single_address_family(void)
     finish();
 }
 #endif
+
+#ifdef MDNS_SUBTYPE_CORE
+static void subtype_browse(void)
+{
+    struct MDNSDiscoveryEvent event;
+    APTR ref;
+
+    init();
+    ref = begin_type(0, NULL, "_L3840._sub._midi2._udp");
+    feed_subtype("_L3840", "Matter", 120);
+    feed("Matter", 14, 120, 44);
+    expect_add(ref, "Matter", 44);
+    feed_subtype("_L3840", "Matter", 0);
+    ticks += 50;
+    mdnsDiscoveryTick(&md);
+    CHECK(read_event(ref, &event) == MDNS_OK);
+    CHECK(event.de_Code == MEVENT_REMOVE);
+    CHECK(!strcmp(event.de_Name, "Matter"));
+    finish();
+}
+
+static void subtype_membership(void)
+{
+    struct MDNSDiscoveryEvent event;
+    APTR discriminator, instance;
+
+    init();
+    discriminator = begin_type(0, NULL, "_L3840._sub._midi2._udp");
+    instance = begin_type(0, NULL, "_I001122._sub._midi2._udp");
+    feed_subtype("_L3840", "Matter", 120);
+    feed("Matter", 14, 120, 45);
+    expect_add(discriminator, "Matter", 45);
+    CHECK(read_event(instance, &event) == MDNSERR_NOTREADY);
+    feed_subtype("_I001122", "Matter", 120);
+    expect_add(instance, "Matter", 45);
+    feed_subtype("_L3840", "Matter", 0);
+    ticks += 50;
+    mdnsDiscoveryTick(&md);
+    CHECK(read_event(discriminator, &event) == MDNS_OK);
+    CHECK(event.de_Code == MEVENT_REMOVE);
+    CHECK(read_event(instance, &event) == MDNSERR_NOTREADY);
+    finish();
+}
+
+static void subtype_local(void)
+{
+    struct MDNSRegisteredService *service;
+    struct MDNSDiscoveryEvent event;
+    struct MDNSIPCMsg msg = {0};
+    APTR ref;
+
+    init_local();
+    service = (struct MDNSRegisteredService *)md.md_Services.lh_Head;
+    service->rs_SubtypeCount = 1;
+    strcpy(service->rs_Subtypes[0], "_L3840");
+    ref = begin_type(0, NULL, "_L3840._sub._midi2._udp");
+    mdnsDiscoveryTick(&md);
+    CHECK(read_event(ref, &event) == MDNS_OK);
+    CHECK(event.de_Code == MEVENT_ADD);
+    CHECK(!strcmp(event.de_Name, "Session"));
+    CHECK(ntohl(event.de_Address) == 0xc0000202u);
+    msg.mi_Handle = service->rs_ClientRef;
+    own_message(&msg);
+    mdnsRegRemove(&md, &msg);
+    ticks += 50;
+    mdnsDiscoveryTick(&md);
+    CHECK(read_event(ref, &event) == MDNS_OK);
+    CHECK(event.de_Code == MEVENT_REMOVE);
+    finish();
+}
+#endif
 #endif
 #ifdef MDNS_IPC_NOTIFY
 /* Lent requests: the device I/O contract of RequestMDNSEvent(). */
@@ -583,6 +678,80 @@ static void enumerate_types(void)
     finish();
 }
 
+/* A registration owned by this daemon is part of the same link-local DNS-SD
+ * namespace as remote services. It must be visible without relying on the
+ * multicast socket looping the daemon's own packet back. */
+static void local_registration(void)
+{
+    static const UBYTE local_txt[] = { 3, 'v', '=', 'a' };
+    struct MDNSRegisteredService *second, *service;
+    struct MDNSDiscoveryEvent e;
+    struct MDNSIPCMsg msg = {0};
+    APTR browse, types;
+
+    init_local();
+    service = (struct MDNSRegisteredService *)md.md_Services.lh_Head;
+    browse = begin(0, NULL);
+    types = begin_type(0, NULL, "_services._dns-sd._udp");
+    mdnsDiscoveryTick(&md);
+    CHECK(read_event(browse, &e) == MDNS_OK && e.de_Code == MEVENT_ADD);
+    CHECK(!strcmp(e.de_Name, "Session"));
+    CHECK(!strcmp(e.de_Type, "_midi2._udp"));
+    CHECK(ntohl(e.de_Address) == 0xc0000202u && e.de_Port == 5673);
+    CHECK(e.de_TXTLength == sizeof(local_txt));
+    CHECK(!memcmp(e.de_TXT, local_txt, sizeof(local_txt)));
+    CHECK(read_event(types, &e) == MDNS_OK && e.de_Code == MEVENT_ADD);
+    CHECK(!strcmp(e.de_Type, "_midi2._udp") && e.de_Name[0] == 0);
+    msg.mi_Handle = service->rs_ClientRef;
+    own_message(&msg);
+    mdnsRegRemove(&md, &msg);
+    ticks += 50;
+    mdnsDiscoveryTick(&md);
+    CHECK(read_event(browse, &e) == MDNS_OK && e.de_Code == MEVENT_REMOVE);
+    CHECK(!strcmp(e.de_Name, "Session"));
+    CHECK(read_event(types, &e) == MDNS_OK && e.de_Code == MEVENT_REMOVE);
+    CHECK(!strcmp(e.de_Type, "_midi2._udp"));
+    memset(&msg, 0, sizeof(msg));
+    strcpy(msg.mi_Name, "Second");
+    strcpy(msg.mi_ServiceType, "_midi2._udp");
+    strcpy(msg.mi_Domain, "local");
+    msg.mi_Port = 6000;
+    msg.mi_TTL = 60;
+    own_message(&msg);
+    CHECK(mdnsRegAdd(&md, &msg) == MDNS_OK);
+    second = (struct MDNSRegisteredService *)md.md_Services.lh_Head;
+    second->rs_State = MDNS_NAME_ANNOUNCED;
+    second->rs_Step = MDNS_ANNOUNCE_COUNT;
+    mdnsRegAnnounceAll(&md);
+    mdnsDiscoveryTick(&md);
+    CHECK(read_event(browse, &e) == MDNS_OK && e.de_Code == MEVENT_ADD);
+    CHECK(!strcmp(e.de_Name, "Second") && e.de_Port == 6000);
+    CHECK(read_event(types, &e) == MDNS_OK && e.de_Code == MEVENT_ADD);
+    CHECK(!strcmp(e.de_Type, "_midi2._udp"));
+    finish();
+}
+
+#ifdef MDNS_IPC_STATUS
+static void status_counters(void)
+{
+    struct MDNSIPCMsg msg = {0};
+
+    init();
+    md.md_RxPackets = 7;
+    md.md_TxPackets = 11;
+    (void)begin(0, NULL);
+    feed("Status", 15, 120, 12);
+    CHECK(call(&msg, MDNS_IPC_STATUS, NULL, 1, 0) == MDNS_OK);
+    CHECK(msg.mi_StatusRxPackets == 7);
+    CHECK(msg.mi_StatusTxPackets == 11);
+    CHECK(msg.mi_StatusRxAnswers == 4);
+    CHECK(msg.mi_StatusDbgRecs == 4);
+    CHECK(msg.mi_StatusDbgPtr == 1);
+    CHECK(msg.mi_StatusDbgNotify == 1);
+    finish();
+}
+#endif
+
 int main(int argc, char **argv)
 {
     CHECK(argc == 2);
@@ -610,6 +779,10 @@ int main(int argc, char **argv)
     else if (!strcmp(argv[1], "release-quiet")) release_no_queries();
     else if (!strcmp(argv[1], "missing-backoff")) missing_backoff();
     else if (!strcmp(argv[1], "enumerate-types")) enumerate_types();
+    else if (!strcmp(argv[1], "local-registration")) local_registration();
+#ifdef MDNS_IPC_STATUS
+    else if (!strcmp(argv[1], "status-counters")) status_counters();
+#endif
 #ifdef MDNS_DISCOVERY_REAP
     else if (!strcmp(argv[1], "unrelated-not-cached")) unrelated_not_cached();
     else if (!strcmp(argv[1], "evict-unwanted")) evict_unwanted();
@@ -618,6 +791,11 @@ int main(int argc, char **argv)
 #ifdef MDNS_IPV6_CORE
     else if (!strcmp(argv[1], "aaaa-before-a")) aaaa_before_a();
     else if (!strcmp(argv[1], "single-address-family")) single_address_family();
+#endif
+#ifdef MDNS_SUBTYPE_CORE
+    else if (!strcmp(argv[1], "subtype-browse")) subtype_browse();
+    else if (!strcmp(argv[1], "subtype-membership")) subtype_membership();
+    else if (!strcmp(argv[1], "subtype-local")) subtype_local();
 #endif
 #endif
 #ifdef MDNS_IPC_NOTIFY
