@@ -87,3 +87,7 @@ unauthenticated LAN control.
 No new subsystem, port, service, roadmap priority or upstream change is approved
 by this research record. Reference project READMEs were reviewed; no candidate
 was executed and no AROS runtime validation was performed.
+
+## Shared AROS MCP infrastructure
+
+Generic protocol, client/server library, optional daemon, discovery and portability research now live in [aros-mcp](https://github.com/JJDSNT/aros-mcp). MIDIHub remains a candidate domain adapter and first consumer; CAMD and native subsystems retain ownership. Avoid duplicating generic MCP or DNS-SD machinery. The proposed mcp.library is not implemented or a required dependency. See the [discovery research](https://github.com/JJDSNT/aros-mcp/blob/main/docs/discovery.md) for the IETF Internet-Draft (not an approved RFC) and native DNS-SD integration.
