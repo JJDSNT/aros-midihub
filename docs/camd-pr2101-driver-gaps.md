@@ -1,6 +1,6 @@
 # CAMD 43 PR #2101 — driver endpoint gaps for TeleMIDI
 
-Status: **follow-up / pending** (2026-11-19). Scope: [AROS PR #2101](https://github.com/aros-development-team/AROS/pull/2101), currently draft. This is a source-based backlog note, **not** evidence of merge or hardware validation.
+Status: **follow-up / pending** (2026-11-19). Scope: [AROS PR #2101](https://github.com/aros-development-team/AROS/pull/2101), closed for now on 2026-12-01 (to be reopened after #1972; [the initiative is active](camd43-dnssd2-preservation.md)). This is a source-based backlog note, **not** evidence of merge or hardware validation.
 
 ## Evidence and remaining work
 

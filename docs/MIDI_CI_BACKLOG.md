@@ -88,7 +88,7 @@ minimum change, real dependencies and validation are identified;
   sections pass 71/38/229; the aggregate debug-driver reload check fails
   identically in the baseline. No AArch64 result is claimed per current scope;
   a dedicated topology-watch assertion is a non-blocking follow-up.
-- Upstream PR: commit `74dcc7c928` in draft #2101, not a CAMD 43.1 change.
+- Upstream PR: commit `74dcc7c928` in #2101 (closed for now, to be reopened), not a CAMD 43.1 change.
 
 ### CI05 — Native UMP driver extension — integrated in AROS PR #2101
 
@@ -114,7 +114,7 @@ minimum change, real dependencies and validation are identified;
   warnings as errors. Deterministic `BUSY`/`OutputReady`, all MT sizes, SysEx7
   sequence, two-reader overflow and real transport round trips remain; no
   AArch64 or m68k result is claimed.
-- Upstream PR: commit `e82edc9287` in draft #2101; public boundary remains
+- Upstream PR: commit `e82edc9287` in #2101 (closed for now, to be reopened); public boundary remains
   provisional pending maintainer review and remaining transport tests.
 
 ### CI05A — Reclaim endpoint objects after task death — integrated in AROS PR #2101
@@ -143,7 +143,7 @@ minimum change, real dependencies and validation are identified;
   reproducing the missing cleanup. Allocation-failure injection,
   healthy-owner isolation and SMP stress remain P1 validation work; host
   registry tests cannot validate task-resource ordering.
-- Upstream PR: private lifecycle commit `bd9cc81bb0` in draft #2101, separate
+- Upstream PR: private lifecycle commit `bd9cc81bb0` in #2101 (closed for now, to be reopened), separate
   from the Function Block and native-driver commits. Standalone review patch:
   `patches/aros-camd-endpoint-task-death.patch`.
 

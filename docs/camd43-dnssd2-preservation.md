@@ -6,14 +6,32 @@ rebasing or deleting any branch of theirs. Kept whole whatever becomes of the
 pull requests. The same record is in aros-matter,
 `AI_context/research/2026-12-01-camd43-dnssd2-preservation.md`.
 
+## Both initiatives are active
+
+#2101 and #2447 were closed on 2026-12-01, as Kal asked, with a comment that
+they will be reopened when what they depend on and what blocks them is
+resolved. **Closed is not abandoned, cancelled or finished:** CAMD 43 and
+DNS-SD 2 stay active on the roadmap, the work done is kept whole (below), and
+it is taken up again from there.
+
+| initiative | waits for | then |
+|---|---|---|
+| CAMD 43, #2101 | #1972 merged (open; conflicts with master in `camd.conf`); the gaps B29 and B31 and the ABI, still provisional | rebase, validate, reopen |
+| DNS-SD 2, #2447 | #2364 merged (open; merges); m68k again; NetServices by hand | rebase, validate, reopen |
+
+**Reopening:** do not push to `review/camd-v43` or `review/dnssd-find` while
+the PRs are closed: GitHub may refuse to reopen one whose branch was
+force-pushed or recreated. Reopen first, then push the rebased branch, and
+take it out of draft. Where it refuses, a new PR that names the old one.
+
 ## Pull requests
 
 | PR | State (2026-12-01) | Branch of the review | Head | Copy that is not to move | On `master` 51ea4b9cec |
 |---|---|---|---|---|---|
 | [#1972](https://github.com/aros-development-team/AROS/pull/1972) CAMD 42 | open, ready | `review/camd-v42` | `a0ca679f449e1ccef23e5cfd5d8276e089f8817a` | `archive/camd42-pr1972` | conflict in `workbench/libs/camd/camd.conf` only |
-| [#2101](https://github.com/aros-development-team/AROS/pull/2101) CAMD 43 | open, **draft** | `review/camd-v43` | `e82edc928704dcbcc1a231615b38fc0cc1e335ec` | `archive/camd43-pr2101` | conflict in `workbench/libs/camd/camd.conf` only |
+| [#2101](https://github.com/aros-development-team/AROS/pull/2101) CAMD 43 | **closed for now**, to be reopened | `review/camd-v43` | `e82edc928704dcbcc1a231615b38fc0cc1e335ec` | `archive/camd43-pr2101` | conflict in `workbench/libs/camd/camd.conf` only |
 | [#2364](https://github.com/aros-development-team/AROS/pull/2364) tools' catalog, NetServices | open, ready | `review/mdns-commodity` | `4173fca3e9286f4d09f311f4d2f6eddd4f69cb76` | `archive/netservices-pr2364` | merges |
-| [#2447](https://github.com/aros-development-team/AROS/pull/2447) dnssd.library 2, `DNSSD_FindA()` | open, **draft** | `review/dnssd-find` | `3d93c86f5b4510d0b804c46a9c6f43f62b9e9d20` | `archive/dnssd2-pr2447` | merges |
+| [#2447](https://github.com/aros-development-team/AROS/pull/2447) dnssd.library 2, `DNSSD_FindA()` | **closed for now**, to be reopened | `review/dnssd-find` | `3d93c86f5b4510d0b804c46a9c6f43f62b9e9d20` | `archive/dnssd2-pr2447` | merges |
 
 Dependencies: #2101 stands on #1972 (its first commit). #2447 stands on #2364
 (its first two). Related, not required: #2444 (browse pace), #2445 (mdnsd's
@@ -74,12 +92,13 @@ architectures, a build on today's master.
 
 1. From the fork: `git fetch origin archive/camd43-pr2101` (or the bundle:
    `restore.sh DEST`, which checks the sums first).
-2. `git switch -c review/<new> <archive branch>`; the archive branch stays.
+2. `git switch -c <work branch> <archive branch>`, not the review branch yet
+   (see Reopening); the archive branch stays.
 3. `git rebase --onto upstream/master <base>`: base `6ebbf49bb6` for CAMD,
    `746c36819d` for DNS-SD. Expect `camd.conf`: master has changed it since.
    #2101 after #1972, #2447 after #2364.
 4. If a build tree says to run configure or uses old rules, it is the files'
    dates: configure again, do not trust the old tree.
 5. The ABI of 43 is provisional. Recheck the audit and the driver gaps.
-6. No AI attribution, and no draft pull requests: open when mature and when
-   what they stand on is merged.
+6. No AI attribution, and no draft pull requests: reopen when mature and when
+   what they stand on is merged (see Reopening, above).
