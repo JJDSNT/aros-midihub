@@ -98,6 +98,10 @@ Avahi). `build-aros-linux/` is the hosted AROS build they use.
 
 ## Upstream work
 
+- **CAMD 42/43, MIDI-CI, UMP drivers, dnssd.library 2, NetServices:** read
+  `docs/camd43-dnssd2-preservation.md` first: hashes, `archive/*` branches of
+  the fork, the local bundles, what is not published, how to take it up again.
+  Do not move, rebase or delete `archive/*`.
 - `docs/upstream-pr-graph.md` is the order in which pieces go to
   `aros-development-team/AROS` (N1..N9 network MIDI, M2/M3 mDNS, C* CAMD) and
   their dependencies; `docs/upstream-prs.md` and the dated `docs/*-review-*`
