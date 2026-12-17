@@ -6,6 +6,24 @@ rebasing or deleting any branch of theirs. Kept whole whatever becomes of the
 pull requests. The same record is in aros-matter,
 `AI_context/research/2026-12-01-camd43-dnssd2-preservation.md`.
 
+## CAMD upstream acceptance strategy (2026-12-16)
+
+The preferred strategy for the next CAMD submission is to consolidate AROS
+#1972 and #2101 into one upstream PR with exactly one library version bump
+from the then-current upstream version. Do not retain separate v42 and v43
+bumps in the consolidated series. Keep logically separated reviewable commits.
+
+This supersedes the CAMD-specific sequential submission/reopening plan below;
+the historical record and DNS-SD plan remain unchanged. Preserve both archive
+branches and all existing work. Reconcile the combined series with current
+upstream, review ABI compatibility and outstanding gaps, and qualify the
+combined result before submission. Keep the PR description concise and focused
+on code, public API, compatibility and validation rather than agent context
+files. The objective is to improve acceptance prospects, not to guarantee
+approval. Do not close, reopen or rewrite either existing PR or its branches
+merely to record this decision; execute the transition in a future development
+cycle after validation.
+
 ## Both initiatives are active
 
 #2101 and #2447 were closed on 2026-12-01, as Kal asked, with a comment that
