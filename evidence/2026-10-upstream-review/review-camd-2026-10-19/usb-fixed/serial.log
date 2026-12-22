@@ -1,0 +1,24 @@
+[Bootstrap] RAM memory block allocated: 0x404de000 - 0x504de000 (268435456 bytes)
+[Bootstrap] Entering kernel at 0x504de000...
+[KRN] Protecting host process stack (0x00007ffe40e35900 - 0x00007ffe40e3f900)
+Xlib:  extension "XFree86-VidModeExtension" missing on display ":99".
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/networkmidi2..
+camd.library: drivers.c/LoadDriver - It was a success..
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/usbmidi..
+camd.library: drivers.c/LoadDriver - It was a success..
+devs:Midi/usbmidi: mididevicedata->Flags&1==0 is not not supported for AROS!
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/hostmidi..
+camd.library: drivers.c/LoadDriver - It was a success..
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/applemidi..
+camd.library: drivers.c/LoadDriver - It was a success..
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/debugdriver..
+camd.library: drivers.c/LoadDriver - It was a success..
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 00000000415baf00 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 000000004997dbf0 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 00000000415abb00 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000041d64250 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 00000000415aa0a0 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 00000000415baf80 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000049a30810 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 00000000415b8130 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000041d661c0 -> 'EMU:')

@@ -1,0 +1,10 @@
++;aroshost;IPv4;arosbox;_apple-midi._udp;local
+Failed to resolve service 'arosbox' of type '_apple-midi._udp' in domain 'local': Timeout reached
+-;aroshost;IPv4;arosbox;_apple-midi._udp;local
++;aroshost;IPv4;AROS\032Avahi\032Continuous\03220261020;_apple-midi._udp;local
+=;aroshost;IPv4;AROS\032Avahi\032Continuous\03220261020;_apple-midi._udp;local;arosbox.local;192.168.166.2;5004;
+-;aroshost;IPv4;AROS\032Avahi\032Continuous\03220261020;_apple-midi._udp;local
++;aroshost;IPv4;AROS\032Avahi\032Continuous\03220261020;_apple-midi._udp;local
+=;aroshost;IPv4;AROS\032Avahi\032Continuous\03220261020;_apple-midi._udp;local;arosbox.local;192.168.166.2;5004;
+-;aroshost;IPv4;AROS\032Avahi\032Continuous\03220261020;_apple-midi._udp;local
+Got SIGTERM, quitting.

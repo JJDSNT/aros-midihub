@@ -1,0 +1,9 @@
+FailAt 21
+C:WatchProbe >SYS:watch.log
+SymbolDump
+Avail FLUSH >NIL:
+Wait 1
+SYS:Extras/aros-midihub/C/MIDIHubCAMDProbe >SYS:after.log --send debugdriver.out.0
+Avail FLUSH >NIL:
+Echo >SYS:done.log done
+Shutdown

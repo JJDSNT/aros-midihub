@@ -1,0 +1,9 @@
+FailAt 21
+CD SYS:System/Network/AROSTCP
+Path C S ADD QUIET
+Run >NIL: QUIET AROSTCP
+WaitForPort AROSTCP
+Wait 8
+SYS:Extras/aros-midihub/C/BonamiDiscoveryProbe >SYS:discovery.log
+Wait 2
+Shutdown

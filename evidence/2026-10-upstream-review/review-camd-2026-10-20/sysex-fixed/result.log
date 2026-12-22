@@ -1,0 +1,17 @@
+PASS busy queue reports SysExFull
+PASS first SysEx notification remains
+PASS first SysEx is readable
+PASS next F0 ends discard after busy PutSysEx
+PASS new SysEx is complete and exact
+PASS retry raises no new error
+PASS busy queue reports SysExFull
+PASS FlushMidi allows a new SysEx
+PASS new SysEx is complete and exact
+PASS retry raises no new error
+FAIL node without SysEx queue raises no TooBig
+PASS ignored SysEx has no notification
+PASS ordinary MIDI remains usable
+PASS masked SysEx raises no TooBig
+PASS ignored SysEx has no notification
+PASS ordinary MIDI remains usable
+SYSEX-REVIEW: 1 failures

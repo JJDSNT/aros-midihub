@@ -1,0 +1,73 @@
+PASS initial open
+PASS opener is waiting for the device lock
+PASS worker death message is pending
+PASS reopen succeeds
+PASS reopen waits for old worker exit and starts a fresh worker
+PASS returned unit belongs to current maps
+PASS real I/O completes through the new worker
+PASS the other database unit also handles I/O
+PASS close and repeated expunge remove the device
+PASS initial open
+PASS opener is waiting for the device lock
+PASS worker death message is pending
+PASS reopen succeeds
+PASS reopen waits for old worker exit and starts a fresh worker
+PASS returned unit belongs to current maps
+PASS real I/O completes through the new worker
+PASS the other database unit also handles I/O
+PASS close and repeated expunge remove the device
+PASS initial open
+PASS opener is waiting for the device lock
+PASS worker death message is pending
+PASS reopen succeeds
+PASS reopen waits for old worker exit and starts a fresh worker
+PASS returned unit belongs to current maps
+PASS real I/O completes through the new worker
+PASS the other database unit also handles I/O
+PASS close and repeated expunge remove the device
+PASS initial open
+PASS opener is waiting for the device lock
+PASS worker death message is pending
+PASS reopen succeeds
+PASS reopen waits for old worker exit and starts a fresh worker
+PASS returned unit belongs to current maps
+PASS real I/O completes through the new worker
+PASS the other database unit also handles I/O
+PASS close and repeated expunge remove the device
+PASS initial open
+PASS opener is waiting for the device lock
+PASS worker death message is pending
+PASS reopen succeeds
+PASS reopen waits for old worker exit and starts a fresh worker
+PASS returned unit belongs to current maps
+PASS real I/O completes through the new worker
+PASS the other database unit also handles I/O
+PASS close and repeated expunge remove the device
+PASS initial open
+PASS opener is waiting for the device lock
+PASS worker death message is pending
+PASS reopen succeeds
+PASS reopen waits for old worker exit and starts a fresh worker
+PASS returned unit belongs to current maps
+PASS real I/O completes through the new worker
+PASS the other database unit also handles I/O
+PASS close and repeated expunge remove the device
+PASS initial open
+PASS opener is waiting for the device lock
+PASS worker death message is pending
+PASS reopen succeeds
+PASS reopen waits for old worker exit and starts a fresh worker
+PASS returned unit belongs to current maps
+PASS real I/O completes through the new worker
+PASS the other database unit also handles I/O
+PASS close and repeated expunge remove the device
+PASS initial open
+PASS opener is waiting for the device lock
+PASS worker death message is pending
+PASS reopen succeeds
+PASS reopen waits for old worker exit and starts a fresh worker
+PASS returned unit belongs to current maps
+PASS real I/O completes through the new worker
+PASS the other database unit also handles I/O
+PASS close and repeated expunge remove the device
+NETINFO-REOPEN 72 checks, 0 failures

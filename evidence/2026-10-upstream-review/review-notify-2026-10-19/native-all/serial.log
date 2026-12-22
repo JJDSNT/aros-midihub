@@ -1,0 +1,9 @@
+[Bootstrap] RAM memory block allocated: 0x40486000 - 0x50486000 (268435456 bytes)
+[Bootstrap] Entering kernel at 0x50486000...
+[KRN] Protecting host process stack (0x00007ffcefcc8e50 - 0x00007ffcefcd2e50)
+Xlib:  extension "XFree86-VidModeExtension" missing on display ":99".
+[eth] unit 1 attached to eth1
+[eth] [1] hardware address: 82:18:65:83:7d:d8
+[AROSTCP] eth1 is now online.
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000041ee7fc0 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000041ee7250 -> 'EMU:')

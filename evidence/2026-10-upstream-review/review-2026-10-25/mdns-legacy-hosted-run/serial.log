@@ -1,0 +1,201 @@
+[Bootstrap] RAM memory block allocated: 0x41218000 - 0x51218000 (268435456 bytes)
+[Bootstrap] Entering kernel at 0x51218000...
+[KRN] Protecting host process stack (0x00007ffdfe5b13d0 - 0x00007ffdfe5bb3d0)
+Xlib:  extension "XFree86-VidModeExtension" missing on display ":99".
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/networkmidi2..
+camd.library: drivers.c/LoadDriver - It was a success..
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732cab560, NextUpdate=01e8d85732c62180
+[UUID] updating nonvolatile variable
+[UUID] generated UUID = 32cab560-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732cab561, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32cab561-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732cb78b0, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32cb78b0-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732cb78b1, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32cb78b1-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732cb78b2, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32cb78b2-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732cb78b3, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32cb78b3-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732cb78b4, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32cb78b4-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732cb78b5, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32cb78b5-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732cc3c00, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32cc3c00-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732cc3c01, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32cc3c01-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732cc3c02, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32cc3c02-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732cc3c03, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32cc3c03-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732cc3c04, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32cc3c04-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732ccff50, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32ccff50-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732ccff51, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32ccff51-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732ccff52, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32ccff52-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732ccff53, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32ccff53-d857-11e8-9420-6d36ca3b58b1
+camd.library: networkmidi2 published 16 endpoints, identity kind 3
+camd.library: provider 0 id 32cab560d85711e894206d36ca3b58b1
+camd.library: endpoint 0 id 32cab561d85711e894206d36ca3b58b1
+camd.library: endpoint 1 id 32cb78b0d85711e894206d36ca3b58b1
+camd.library: endpoint 2 id 32cb78b1d85711e894206d36ca3b58b1
+camd.library: endpoint 3 id 32cb78b2d85711e894206d36ca3b58b1
+camd.library: endpoint 4 id 32cb78b3d85711e894206d36ca3b58b1
+camd.library: endpoint 5 id 32cb78b4d85711e894206d36ca3b58b1
+camd.library: endpoint 6 id 32cb78b5d85711e894206d36ca3b58b1
+camd.library: endpoint 7 id 32cc3c00d85711e894206d36ca3b58b1
+camd.library: endpoint 8 id 32cc3c01d85711e894206d36ca3b58b1
+camd.library: endpoint 9 id 32cc3c02d85711e894206d36ca3b58b1
+camd.library: endpoint 10 id 32cc3c03d85711e894206d36ca3b58b1
+camd.library: endpoint 11 id 32cc3c04d85711e894206d36ca3b58b1
+camd.library: endpoint 12 id 32ccff50d85711e894206d36ca3b58b1
+camd.library: endpoint 13 id 32ccff51d85711e894206d36ca3b58b1
+camd.library: endpoint 14 id 32ccff52d85711e894206d36ca3b58b1
+camd.library: endpoint 15 id 32ccff53d85711e894206d36ca3b58b1
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/hostmidi..
+camd.library: drivers.c/LoadDriver - It was a success..
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732cdc2a0, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32cdc2a0-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732cdc2a1, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32cdc2a1-d857-11e8-9420-6d36ca3b58b1
+camd.library: hostmidi published 1 endpoints, identity kind 3
+camd.library: provider 0 id 32cdc2a0d85711e894206d36ca3b58b1
+camd.library: endpoint 0 id 32cdc2a1d85711e894206d36ca3b58b1
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/applemidi..
+camd.library: drivers.c/LoadDriver - It was a success..
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732ce85f0, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32ce85f0-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732ce85f1, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32ce85f1-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732ce85f2, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32ce85f2-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732ce85f3, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32ce85f3-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732ce85f4, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32ce85f4-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732cf4940, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32cf4940-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732cf4941, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32cf4941-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732cf4942, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32cf4942-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732cf4943, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32cf4943-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732d00c90, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32d00c90-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732d00c91, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32d00c91-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732d00c92, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32d00c92-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732d00c93, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32d00c93-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732d00c94, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32d00c94-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732d0cfe0, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32d0cfe0-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732d0cfe1, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32d0cfe1-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732d0cfe2, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32d0cfe2-d857-11e8-9420-6d36ca3b58b1
+camd.library: applemidi published 16 endpoints, identity kind 3
+camd.library: provider 0 id 32ce85f0d85711e894206d36ca3b58b1
+camd.library: endpoint 0 id 32ce85f1d85711e894206d36ca3b58b1
+camd.library: endpoint 1 id 32ce85f2d85711e894206d36ca3b58b1
+camd.library: endpoint 2 id 32ce85f3d85711e894206d36ca3b58b1
+camd.library: endpoint 3 id 32ce85f4d85711e894206d36ca3b58b1
+camd.library: endpoint 4 id 32cf4940d85711e894206d36ca3b58b1
+camd.library: endpoint 5 id 32cf4941d85711e894206d36ca3b58b1
+camd.library: endpoint 6 id 32cf4942d85711e894206d36ca3b58b1
+camd.library: endpoint 7 id 32cf4943d85711e894206d36ca3b58b1
+camd.library: endpoint 8 id 32d00c90d85711e894206d36ca3b58b1
+camd.library: endpoint 9 id 32d00c91d85711e894206d36ca3b58b1
+camd.library: endpoint 10 id 32d00c92d85711e894206d36ca3b58b1
+camd.library: endpoint 11 id 32d00c93d85711e894206d36ca3b58b1
+camd.library: endpoint 12 id 32d00c94d85711e894206d36ca3b58b1
+camd.library: endpoint 13 id 32d0cfe0d85711e894206d36ca3b58b1
+camd.library: endpoint 14 id 32d0cfe1d85711e894206d36ca3b58b1
+camd.library: endpoint 15 id 32d0cfe2d85711e894206d36ca3b58b1
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/loopback..
+camd.library: drivers.c/LoadDriver - It was a success..
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732d19330, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32d19330-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732d19331, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32d19331-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732d19332, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32d19332-d857-11e8-9420-6d36ca3b58b1
+camd.library: loopback published 2 endpoints, identity kind 3
+camd.library: provider 0 id 32d19330d85711e894206d36ca3b58b1
+camd.library: endpoint 0 id 32d19331d85711e894206d36ca3b58b1
+camd.library: endpoint 1 id 32d19332d85711e894206d36ca3b58b1
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/debugdriver..
+camd.library: drivers.c/LoadDriver - It was a success..
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732d25680, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32d25680-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732d25681, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32d25681-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732d25682, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32d25682-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732d25683, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32d25683-d857-11e8-9420-6d36ca3b58b1
+[UUID] Generating time-based UUID
+[UUID] uuid_set_state(). Timestamp=01e8d85732d319d0, NextUpdate=01e8d85738c09660
+[UUID] generated UUID = 32d319d0-d857-11e8-9420-6d36ca3b58b1
+camd.library: debugdriver published 4 endpoints, identity kind 3
+camd.library: provider 0 id 32d25680d85711e894206d36ca3b58b1
+camd.library: endpoint 0 id 32d25681d85711e894206d36ca3b58b1
+camd.library: endpoint 1 id 32d25682d85711e894206d36ca3b58b1
+camd.library: endpoint 2 id 32d25683d85711e894206d36ca3b58b1
+camd.library: endpoint 3 id 32d319d0d85711e894206d36ca3b58b1
+[eth] unit 1 attached to eth1
+[eth] [1] hardware address: 82:18:65:83:7d:d8
+[AROSTCP] eth1 is now online.
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000042c65e50 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000042970730 -> 'EMU:')

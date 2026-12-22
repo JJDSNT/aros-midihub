@@ -1,0 +1,28 @@
+[Bootstrap] RAM memory block allocated: 0x41f25000 - 0x51f25000 (268435456 bytes)
+[Bootstrap] Entering kernel at 0x4117a000...
+[KRN] Protecting host process stack (0x00007ffe0d91e0d0 - 0x00007ffe0d9280d0)
+Xlib:  extension "XFree86-VidModeExtension" missing on display ":99".
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/networkmidi2..
+camd.library: drivers.c/LoadDriver - It was a success..
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/hostmidi..
+camd.library: drivers.c/LoadDriver - It was a success..
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/applemidi..
+camd.library: drivers.c/LoadDriver - It was a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/debugdriver..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/debugdriver..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/debugdriver..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/debugdriver..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/debugdriver..
+camd.library: drivers.c/LoadDriver - It was a success..
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000043001f00 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000043059f70 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000043059fd0 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000042feef00 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000042feef60 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000043125750 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000043a3a890 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000043571510 -> 'EMU:')

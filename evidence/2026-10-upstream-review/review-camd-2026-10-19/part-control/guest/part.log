@@ -1,0 +1,11 @@
+PASS a second node links to the cluster
+FAIL the watcher's PartSignal fires when it joins
+FAIL the watcher's PartHook runs once when it joins
+PASS the joining node itself is not told
+FAIL two participants, both public
+FAIL a private link is not a public participant
+FAIL the watcher is told of the change
+FAIL the watcher's PartSignal fires when it leaves
+FAIL the watcher's PartHook runs once when it leaves
+FAIL one participant left
+PARTPROBE: 8 failures

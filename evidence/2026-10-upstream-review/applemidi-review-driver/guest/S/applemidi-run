@@ -1,0 +1,22 @@
+FailAt 21
+CD SYS:System/Network/AROSTCP
+Path C S ADD QUIET
+Run >NIL: QUIET AROSTCP
+WaitForPort AROSTCP
+Wait 8
+Run >SYS:camd-1.log SYS:Extras/aros-midihub/C/MIDIHubCAMDProbe --monitor applemidi.in.0 20
+Wait 24
+Avail >SYS:flush.log FLUSH
+Wait 2
+Run >SYS:camd-2.log SYS:Extras/aros-midihub/C/MIDIHubCAMDProbe --monitor applemidi.in.0 20
+Wait 24
+Break `Status COMMAND=netmidi` C
+Wait 3
+Copy SYS:netmidid.log SYS:netmidid-first.log
+SYS:Extras/aros-midihub/C/MIDIHubCAMDProbe >SYS:camd-send.log --send applemidi.out.0
+Echo >SYS:send-done.log done
+Run >NIL: SYS:System/Network/Services/netmidid
+Wait 4
+Run >SYS:camd-3.log SYS:Extras/aros-midihub/C/MIDIHubCAMDProbe --monitor applemidi.in.0 20
+Wait 24
+Shutdown

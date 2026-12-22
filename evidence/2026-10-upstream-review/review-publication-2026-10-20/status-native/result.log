@@ -1,0 +1,8 @@
+PASS: no service before fixture
+PASS: absent service: warning and diagnostic
+PASS: incompatible version: warning and diagnostic
+PASS: session name and refused invitations
+PASS: AppleMIDI port and traffic counters
+PASS: MIDI2 port numbering and inactive-port omission
+PASS: query after publisher removal
+STATUS-PROBE 7 checks, 0 failures

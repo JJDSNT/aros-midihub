@@ -1,0 +1,3 @@
+C:pthreadspintest >SYS:pthreadspintest.log
+Echo >SYS:pthreadspintest-done.log done
+Shutdown

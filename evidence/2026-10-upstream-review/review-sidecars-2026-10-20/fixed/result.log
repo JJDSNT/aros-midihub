@@ -1,0 +1,26 @@
+PASS empty directory succeeds
+PASS create icon/debug fixture
+PASS DEVS:Midi/device.info
+PASS create icon/debug fixture
+PASS DEVS:Midi/device.dbg
+PASS create icon/debug fixture
+PASS DEVS:Midi/upper.INFO
+PASS create icon/debug fixture
+PASS DEVS:Midi/mixed.DbG
+PASS create icon/debug fixture
+PASS DEVS:Midi/.info
+PASS subdirectories remain ignored
+PASS create invalid candidate
+PASS DEVS:Midi/notdriver
+PASS removing invalid candidate restores success
+PASS create invalid candidate
+PASS DEVS:Midi/device.info.driver
+PASS removing invalid candidate restores success
+PASS create invalid candidate
+PASS DEVS:Midi/device.dbg.bak
+PASS removing invalid candidate restores success
+PASS install actual driver beside sidecars
+PASS valid driver loads with icons/debug files present
+PASS actual driver publishes its port
+PASS repeat scan succeeds without duplicate load
+SIDECAR-SCAN 25 checks, 0 failures

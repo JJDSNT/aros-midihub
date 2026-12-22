@@ -1,0 +1,9 @@
+MIDIHub: no system mDNS service: not advertised
+MIDIHub: listening on UDP 5214/5215
+MIDIHub: session connected port=0
+MIDIHub: clock exchange completed
+MIDIHub: clock exchange completed
+MIDIHub: RTP-MIDI seq=42131 timestamp=55282 length=19 bytes=009045500080454000b0076400f07d01...
+MIDIHub: SysEx complete bytes=6
+MIDIHub: peer disconnected
+MIDIHub: 4 of 4 timed events came after their time

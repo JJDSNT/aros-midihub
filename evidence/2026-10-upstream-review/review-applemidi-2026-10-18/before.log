@@ -1,0 +1,1 @@
+protocol-before: tests/protocol.c:2648: applemidi_timeout_ordering: Assertion `!applemidi_clock_expired(&clock, 994)' failed.

@@ -1,0 +1,5 @@
+Now sharing "AmigaShare" (Web server (HTTP)) on port 8081.
+Others see it as: AmigaShare._http._tcp.local
+Info advertised:  path=/x note=a\ b
+
+Sharing... press Ctrl-C to stop.

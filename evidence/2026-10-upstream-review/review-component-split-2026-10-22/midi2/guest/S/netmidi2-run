@@ -1,0 +1,11 @@
+FailAt 21
+CD SYS:System/Network/AROSTCP
+Path C S ADD QUIET
+Run >NIL: QUIET AROSTCP
+WaitForPort AROSTCP
+Wait 8
+Run >SYS:camd-in.log SYS:Extras/aros-midihub/C/MIDIHubCAMDProbe --monitor networkmidi2.in.0 40
+Wait 18
+SYS:Extras/aros-midihub/C/MIDIHubCAMDProbe >SYS:camd-out.log --send networkmidi2.out.0
+Wait 14
+Shutdown

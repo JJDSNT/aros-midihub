@@ -1,0 +1,14 @@
+{
+  "instance": "AROS Avahi 18e03f7bdd062a30",
+  "events": [
+    "+",
+    "=",
+    "-",
+    "+",
+    "=",
+    "-"
+  ],
+  "address": "192.168.166.2",
+  "port": 5004,
+  "browser_alive_throughout": true
+}

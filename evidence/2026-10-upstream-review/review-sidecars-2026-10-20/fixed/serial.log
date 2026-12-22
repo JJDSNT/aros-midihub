@@ -1,0 +1,16 @@
+[Bootstrap] RAM memory block allocated: 0x4003b000 - 0x5003b000 (268435456 bytes)
+[Bootstrap] Entering kernel at 0x5003b000...
+[KRN] Protecting host process stack (0x00007ffd63434800 - 0x00007ffd6343e800)
+Xlib:  extension "XFree86-VidModeExtension" missing on display ":99".
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/notdriver..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.info.driver..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.dbg.bak..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/debugdriver..
+camd.library: drivers.c/LoadDriver - It was a success..
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 00000000498e22b0 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 000000004123b750 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000041687510 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 00000000410c3f10 -> 'EMU:')

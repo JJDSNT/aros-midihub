@@ -1,0 +1,7 @@
+START SysEx 101
+PASS SysEx 101 completed exactly
+START SysEx 4096
+PASS SysEx 4096 completed exactly
+START SysEx 65536
+PASS SysEx 65536 completed exactly
+USB-NATIVE-TX: 0 failures

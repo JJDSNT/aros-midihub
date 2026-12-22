@@ -1,0 +1,10 @@
+ready port=5883 role=host
+open
+ump 20903c64
+ump 20803c40
+ump 20b00764
+ump 30167d01 02030405
+ump 30350607 08090a00
+sent
+closed
+bye reason=1

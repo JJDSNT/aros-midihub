@@ -1,0 +1,4 @@
+SYS:Extras/aros-midihub/C/MIDIHubCAMDProbe >SYS:send.log --send usbmidi.out.0
+SYS:Extras/aros-midihub/C/MIDIHubCAMDProbe >SYS:send2.log --send usbmidi.out.0
+Echo >SYS:done.log done
+Shutdown

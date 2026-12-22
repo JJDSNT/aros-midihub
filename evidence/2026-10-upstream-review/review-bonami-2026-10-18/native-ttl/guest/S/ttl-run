@@ -1,0 +1,16 @@
+FailAt 21
+CD SYS:System/Network/AROSTCP
+Path C S ADD QUIET
+Run >NIL: QUIET AROSTCP
+WaitForPort AROSTCP
+Wait 8
+Run >SYS:ttl-short.log SYS:Extras/aros-midihub/C/dnssd -R "Short Lived" _ttltest._udp . 5000 -t 60 "k=v"
+Run >SYS:ttl-long.log SYS:Extras/aros-midihub/C/dnssd -R "Long Lived" _ttltest._udp . 5001 "k=v"
+SYS:Extras/aros-midihub/C/dnssd >SYS:ttl-zero.log -R "Not Lived" _ttltest._udp . 5002 -t 0 "k=v"
+SYS:Extras/aros-midihub/C/dnssd >SYS:ttl-over.log -R "Over Lived" _ttltest._udp . 5003 -t 4501 "k=v"
+Wait 12
+Break `Status COMMAND=SYS:Extras/aros-midihub/C/dnssd` C
+Wait 1
+Break `Status COMMAND=SYS:Extras/aros-midihub/C/dnssd` C
+Wait 3
+Shutdown

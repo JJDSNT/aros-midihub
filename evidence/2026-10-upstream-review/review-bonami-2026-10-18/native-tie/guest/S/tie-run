@@ -1,0 +1,11 @@
+FailAt 21
+CD SYS:System/Network/AROSTCP
+Path C S ADD QUIET
+Run >NIL: QUIET AROSTCP
+WaitForPort AROSTCP
+Wait 8
+Run >NIL: SYS:Extras/aros-midihub/C/BonamiProbe REGISTER TieLose TYPE _bonamitie._udp PORT 5004 SECONDS 20
+Wait 10
+Run >NIL: SYS:Extras/aros-midihub/C/BonamiProbe REGISTER TieWin TYPE _bonamitie._udp PORT 5004 SECONDS 12
+Wait 14
+Shutdown

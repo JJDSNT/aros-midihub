@@ -1,0 +1,3 @@
+2026-10-17T23:29:09.511Z [31merror[39m: 	mDNS discovery is not available.
+2026-10-17T23:29:09.512Z [31merror[39m: 	avahi_pub is not available.
+ready port=5124

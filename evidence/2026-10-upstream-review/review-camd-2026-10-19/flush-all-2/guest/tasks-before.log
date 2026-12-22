@@ -1,0 +1,25 @@
+       Address     Type   Pri    State      CPU Time  CPU Usage     Stack      Used  Name
+0x000041C35A00     task   127  waiting    0:00:00.00      0.00%     40960       336  Exec housekeeper
+0x000041C40280     task   126  waiting    0:00:00.00      0.00%     40960       288  Exec Guru Task
+0x000041C614B0     task    20  waiting    0:00:00.00      0.00%     51200       640  input.device
+0x000041C8A690     task    10  waiting    0:00:00.00      0.00%     40976       496  console.device
+0x000041CA5DF0  process    10  waiting    0:00:00.23      0.00%     40960       800  EMU
+0x000041CB1060  process     5  waiting    0:00:00.02      0.00%     40960       736  Lib & Dev Loader Daemon
+0x000041CCF4E0     task    50  waiting    0:00:00.01      0.00%    100000       880  x11hidd task
+0x000041D0FA90  process     5  waiting    0:00:00.00      0.00%     40960       928  Workbench Handler
+0x000041CBEFA0  process    10  waiting    0:00:00.01      0.00%     40960       752  RAM
+0x000041DB23D0  process     0  waiting    0:00:00.00      0.00%     40960       688  Bluetooth Event Broadcast
+0x000041CCA6B0  process     5  waiting    0:00:00.00      0.00%     40960       848  AUDIO
+0x000041CC9C70  process     5  waiting    0:00:00.00      0.00%     40960       688  PIPE
+0x000041E26D10      CLI     0  waiting    0:00:00.00      0.00%     40960       736  ConClip
+0x000041E0D6F0      CLI     0  waiting    0:00:00.01      0.00%     40960      1104  Decorator
+0x0000421CEFE0      CLI     0  waiting    0:00:00.00      0.00%     40960       960  « IPrefs »
+0x000041C7AEA0      CLI     0  waiting    0:00:00.00      0.00%    262144      1456  ServicesManager
+0x000041F0DC10      CLI     0  waiting    0:00:00.00      0.00%    262144      1936  AccountsServer
+0x00004223FE40  process    10  waiting    0:00:00.00      0.00%     65536      1184  NIPC
+0x0000423FF000  process     1  waiting    0:00:00.00      0.00%    262144       816  netinfo.device
+0x000042367750      CLI     0  running    0:00:00.01      0.00%    262144         0  TaskList
+0x0000424AC7B0  process     5  waiting    0:00:00.00      0.00%    262144       672  Camd Wait Proc
+0x00004246C430      CLI     0  waiting    0:00:00.16      0.00%    262144      1216  WANDERER:Wanderer
+0x000042580B90     task     0  waiting    0:00:00.00      0.00%      4096       304  PUBSCREEN handler
+0x00004287DC30     task     0  waiting    0:00:00.00      0.00%     40960       368  Intuition menu handler

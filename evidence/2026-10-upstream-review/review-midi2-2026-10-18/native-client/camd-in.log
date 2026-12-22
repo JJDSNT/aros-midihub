@@ -1,0 +1,6 @@
+CAMDProbe: listening on networkmidi2.in.0 for 40 s (Ctrl-C stops)
+CAMDProbe: 90 3c 64
+CAMDProbe: 80 3c 40
+CAMDProbe: b0 07 64
+CAMDProbe: SysEx 13 bytes: f0 7d 01 02 03 04 05 06 07 08 09 0a f7
+CAMDProbe: 4 messages

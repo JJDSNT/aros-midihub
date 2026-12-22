@@ -1,0 +1,2 @@
++;aroshost;IPv4;AROS\032Net\032MIDI;_midi2._udp;local
+=;aroshost;IPv4;AROS\032Net\032MIDI;_midi2._udp;local;arosbox.local;192.168.166.2;5673;"ProductInstanceId=AROS-491a3b0e18d862e5" "UMPEndpointName=AROS Net MIDI"

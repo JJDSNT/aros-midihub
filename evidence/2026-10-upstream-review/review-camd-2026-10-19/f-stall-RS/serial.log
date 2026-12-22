@@ -1,0 +1,10 @@
+[Bootstrap] RAM memory block allocated: 0x41225000 - 0x51225000 (268435456 bytes)
+[Bootstrap] Entering kernel at 0x407bd000...
+[KRN] Protecting host process stack (0x00007ffd09c968a0 - 0x00007ffd09ca08a0)
+Xlib:  extension "XFree86-VidModeExtension" missing on display ":99".
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/networkmidi2..
+camd.library: drivers.c/LoadDriver - It was a success..
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/hostmidi..
+camd.library: drivers.c/LoadDriver - It was a success..
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/applemidi..
+camd.library: drivers.c/LoadDriver - It was a success..

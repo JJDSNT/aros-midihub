@@ -1,0 +1,5 @@
+legacy-ptr id=1 qr=1 question=1 answers=2 maxttl=10 flush=0 from=192.168.166.2:5353 packets=1 group=0
+legacy-a id=1 qr=1 question=1 answers=1 maxttl=10 flush=0 from=192.168.166.2:5353 packets=1 group=0
+direct-soon 192.168.166.1,192.168.166.1
+direct-late 224.0.0.251
+direct-again 192.168.166.1,192.168.166.1

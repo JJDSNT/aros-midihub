@@ -1,0 +1,6 @@
+CAMDProbe: listening on applemidi.in.0 for 20 s (Ctrl-C stops)
+CAMDProbe: 90 45 50
+CAMDProbe: 80 45 40
+CAMDProbe: b0 07 64
+CAMDProbe: SysEx 6 bytes: f0 7d 01 02 03 f7
+CAMDProbe: 4 messages

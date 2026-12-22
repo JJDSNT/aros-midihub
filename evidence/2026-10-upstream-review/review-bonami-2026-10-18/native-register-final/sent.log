@@ -1,0 +1,55 @@
+arosbox.local A 120 192.168.166.2
+arosbox.local A 120 192.168.166.2
+_regtest._udp.local PTR 4500 Reg Test._regtest._udp.local
+Reg Test._regtest._udp.local SRV 120 5000 arosbox.local
+Reg Test._regtest._udp.local TXT 4500 name=Two Words|path=/a|plain
+arosbox.local A 120 192.168.166.2
+_regtest._udp.local PTR 4500 Reg Test._regtest._udp.local
+Reg Test._regtest._udp.local SRV 120 5000 arosbox.local
+Reg Test._regtest._udp.local TXT 4500 name=Two Words|path=/a|plain
+arosbox.local A 120 192.168.166.2
+_regtest._udp.local PTR 4500 Upd Test._regtest._udp.local
+Upd Test._regtest._udp.local SRV 120 5001 arosbox.local
+Upd Test._regtest._udp.local TXT 4500 v=1
+arosbox.local A 120 192.168.166.2
+_regtest._udp.local PTR 4500 Proxy Test._regtest._udp.local
+Proxy Test._regtest._udp.local SRV 120 5003 printer.local
+Proxy Test._regtest._udp.local TXT 4500 k=v
+printer.local A 120 192.168.166.77
+_regtest._udp.local PTR 4500 Gone Test._regtest._udp.local
+Gone Test._regtest._udp.local SRV 120 5004 arosbox.local
+Gone Test._regtest._udp.local TXT 4500 
+arosbox.local A 120 192.168.166.2
+_regtest._udp.local PTR 4500 Upd Test._regtest._udp.local
+Upd Test._regtest._udp.local SRV 120 5001 arosbox.local
+Upd Test._regtest._udp.local TXT 4500 v=1
+arosbox.local A 120 192.168.166.2
+_regtest._udp.local PTR 4500 Proxy Test._regtest._udp.local
+Proxy Test._regtest._udp.local SRV 120 5003 printer.local
+Proxy Test._regtest._udp.local TXT 4500 k=v
+printer.local A 120 192.168.166.77
+_regtest._udp.local PTR 4500 Gone Test._regtest._udp.local
+Gone Test._regtest._udp.local SRV 120 5004 arosbox.local
+Gone Test._regtest._udp.local TXT 4500 
+arosbox.local A 120 192.168.166.2
+_regtest._udp.local PTR 0 Gone Test._regtest._udp.local
+Gone Test._regtest._udp.local SRV 0 5004 arosbox.local
+Gone Test._regtest._udp.local TXT 0 
+_regtest._udp.local PTR 4500 Upd Test._regtest._udp.local
+Upd Test._regtest._udp.local SRV 120 5002 arosbox.local
+Upd Test._regtest._udp.local TXT 4500 v=2|note=new text
+arosbox.local A 120 192.168.166.2
+_regtest._udp.local PTR 4500 Upd Test._regtest._udp.local
+Upd Test._regtest._udp.local SRV 120 5002 arosbox.local
+Upd Test._regtest._udp.local TXT 4500 v=2|note=new text
+arosbox.local A 120 192.168.166.2
+_regtest._udp.local PTR 0 Reg Test._regtest._udp.local
+Reg Test._regtest._udp.local SRV 0 5000 arosbox.local
+Reg Test._regtest._udp.local TXT 0 name=Two Words|path=/a|plain
+_regtest._udp.local PTR 0 Upd Test._regtest._udp.local
+Upd Test._regtest._udp.local SRV 0 5002 arosbox.local
+Upd Test._regtest._udp.local TXT 0 v=2|note=new text
+_regtest._udp.local PTR 0 Proxy Test._regtest._udp.local
+Proxy Test._regtest._udp.local SRV 0 5003 printer.local
+Proxy Test._regtest._udp.local TXT 0 k=v
+printer.local A 0 192.168.166.77

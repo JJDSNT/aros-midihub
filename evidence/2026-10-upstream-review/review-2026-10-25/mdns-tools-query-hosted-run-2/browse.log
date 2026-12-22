@@ -1,0 +1,4 @@
+Browsing _http._tcp (Ctrl-C to stop)...
+
+Event    Instance                     Type                   Address          Port  TXT
+ADD      Host Web                     _http._tcp             192.168.166.1    8080  path=/

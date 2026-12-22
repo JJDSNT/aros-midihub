@@ -1,0 +1,38 @@
+FailAt 21
+CD SYS:System/Network/AROSTCP
+Path C S ADD QUIET
+Run >NIL: QUIET AROSTCP
+WaitForPort AROSTCP
+Wait 10
+C:dnssd >SYS:version.log -V
+Run >SYS:types.log C:dnssd -B _services._dns-sd._udp
+Run >SYS:browse.log C:dnssd -B _http._tcp
+Run >SYS:zone.log C:dnssd -Z _http._tcp
+C:dnssd >SYS:lookup.log -G v4 arospeer.local
+Run >SYS:query.log C:dnssd -q arospeer.local A
+C:Nearby >SYS:kinds.log TIME 8
+C:Nearby >SYS:web.log web PORTS TIME 6
+C:dnssd >SYS:resolve.log -L "Host Web" _http._tcp
+C:Handshake >SYS:handshake.log "Host Web" web TIME 10
+C:dnssd >SYS:missing.log -L "Nobody Here" _http._tcp
+C:dnssd >SYS:bad-port.log -R "Bad Port" _http._tcp . 70000
+C:dnssd >SYS:bad-port-tail.log -R "Bad Port" _http._tcp . 80x
+C:dnssd >SYS:bad-ttl.log -R "Bad TTL" _http._tcp . 8082 -t 60x
+C:dnssd >SYS:bad-rrtype.log -q arospeer.local 1x
+C:dnssd >SYS:bad-txt.log -R "Bad TXT" _http._tcp . 8082 "k=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+C:Share >SYS:bad-share-port.log "Bad Share" web 0
+Run >SYS:share.log C:Share AmigaShare web 8081 "path=/x" "note=a b"
+Run >SYS:register.log C:dnssd -R "AROS Printer 1507921" _ipp._tcp . 631 rp=printer
+Wait 14
+Break `Status COMMAND=dnssd` C
+Wait 1
+Break `Status COMMAND=dnssd` C
+Wait 1
+Break `Status COMMAND=dnssd` C
+Wait 1
+Break `Status COMMAND=dnssd` C
+Wait 1
+Break `Status COMMAND=dnssd` C
+Break `Status COMMAND=Share` C
+Wait 3
+Shutdown

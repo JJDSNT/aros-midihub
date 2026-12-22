@@ -1,0 +1,5 @@
+C:WatchProbe >NIL:
+SymbolDump
+Avail FLUSH >NIL:
+Echo >SYS:done.log done
+Shutdown

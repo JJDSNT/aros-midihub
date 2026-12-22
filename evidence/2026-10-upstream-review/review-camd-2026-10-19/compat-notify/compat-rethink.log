@@ -1,0 +1,11 @@
+camd.library 41.1
+-- test_rethink_load
+PASS rethink: the client waits in its own cluster
+PASS RethinkCAMD returns 0
+PASS RethinkCAMD loads the new driver
+PASS the driver joins the client's clusters instead of duplicating them
+PASS the waiting receiver is connected to the driver
+PASS the waiting sender reaches the driver
+PASS a second RethinkCAMD loads nothing again
+PASS the driver's cluster stays after the client leaves
+camdcompat: 8 passed, 0 failed, 0 skipped

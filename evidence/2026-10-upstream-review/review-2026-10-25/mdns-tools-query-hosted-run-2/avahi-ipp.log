@@ -1,0 +1,3 @@
++;aroshost;IPv4;AROS\032Printer;_ipp._tcp;local
+Failed to resolve service 'AROS Printer' of type '_ipp._tcp' in domain 'local': Timeout reached
+Got SIGTERM, quitting.

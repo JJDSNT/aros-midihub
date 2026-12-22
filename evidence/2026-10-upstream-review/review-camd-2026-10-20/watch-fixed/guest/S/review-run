@@ -1,0 +1,6 @@
+FailAt 21
+C:ReviewProbe >SYS:result.log
+Avail FLUSH >NIL:
+Wait 1
+Echo >SYS:flush-done.log done
+Shutdown

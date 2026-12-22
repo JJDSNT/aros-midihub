@@ -1,0 +1,14 @@
+netmidid: listening on UDP 5004/5005
+netmidid: session connected port=0
+netmidid: clock exchange completed
+netmidid: clock exchange completed
+netmidid: peer disconnected
+netmidid: 4 of 4 timed events came after their time
+mdns-register name=AROS Announce Test port=5004
+mdns-register result=0
+netmidid: advertised by the system mDNS service
+mdns-update result=0
+mdns-update result=-5
+mdns-register name=AROS Announce Test port=5004
+mdns-register result=0
+netmidid: advertised by the system mDNS service

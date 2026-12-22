@@ -1,0 +1,6 @@
+Avail FLUSH >NIL:
+Wait 1
+SYS:Extras/aros-midihub/C/MIDIHubCAMDProbe --send debugdriver.out.0 >NIL:
+Avail FLUSH >NIL:
+Echo >SYS:done.log done
+Shutdown

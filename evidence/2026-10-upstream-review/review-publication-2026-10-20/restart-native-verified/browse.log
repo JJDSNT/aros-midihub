@@ -1,0 +1,2 @@
++;aroshost;IPv4;arosbox;_apple-midi._udp;local
+Failed to resolve service 'arosbox' of type '_apple-midi._udp' in domain 'local': Timeout reached

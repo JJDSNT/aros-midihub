@@ -1,0 +1,13 @@
++;aroshost;IPv4;AmigaShare;_http._tcp;local
++;aroshost;IPv6;Host\032Web;_http._tcp;local
++;eth0;IPv6;Host\032Web;_http._tcp;local
++;aroshost;IPv4;Host\032Web;_http._tcp;local
++;eth0;IPv4;Host\032Web;_http._tcp;local
++;lo;IPv4;Host\032Web;_http._tcp;local
+=;eth0;IPv6;Host\032Web;_http._tcp;local;palerma-2.local;fe80::215:5dff:fecd:ec4a;8080;"path=/"
+=;aroshost;IPv6;Host\032Web;_http._tcp;local;palerma-2.local;fe80::347a:24ff:fe1e:62db;8080;"path=/"
+=;lo;IPv4;Host\032Web;_http._tcp;local;palerma-2.local;10.255.255.254;8080;"path=/"
+=;eth0;IPv4;Host\032Web;_http._tcp;local;palerma-2.local;172.28.187.15;8080;"path=/"
+=;aroshost;IPv4;Host\032Web;_http._tcp;local;palerma-2.local;192.168.166.1;8080;"path=/"
+Failed to resolve service 'AmigaShare' of type '_http._tcp' in domain 'local': Timeout reached
+Got SIGTERM, quitting.

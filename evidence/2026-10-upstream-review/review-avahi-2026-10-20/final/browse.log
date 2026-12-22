@@ -1,0 +1,7 @@
++;aroshost;IPv4;AROS\032Avahi\03218e03f7bdd062a30;_apple-midi._udp;local
+=;aroshost;IPv4;AROS\032Avahi\03218e03f7bdd062a30;_apple-midi._udp;local;arosbox.local;192.168.166.2;5004;
+-;aroshost;IPv4;AROS\032Avahi\03218e03f7bdd062a30;_apple-midi._udp;local
++;aroshost;IPv4;AROS\032Avahi\03218e03f7bdd062a30;_apple-midi._udp;local
+=;aroshost;IPv4;AROS\032Avahi\03218e03f7bdd062a30;_apple-midi._udp;local;arosbox.local;192.168.166.2;5004;
+-;aroshost;IPv4;AROS\032Avahi\03218e03f7bdd062a30;_apple-midi._udp;local
+Got SIGTERM, quitting.

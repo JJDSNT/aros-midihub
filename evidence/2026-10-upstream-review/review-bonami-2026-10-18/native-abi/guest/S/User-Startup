@@ -1,0 +1,4 @@
+FailAt 21
+SYS:Extras/aros-midihub/C/BonamiABIProbe >SYS:abi.log
+Wait 1
+Shutdown

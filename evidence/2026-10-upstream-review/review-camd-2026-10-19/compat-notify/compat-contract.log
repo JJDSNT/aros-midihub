@@ -1,0 +1,74 @@
+camd.library 41.1
+-- test_nodes
+PASS CreateMidiA
+PASS GetMidiAttrsA counts known tags only
+PASS MIDI_Name is the caller's pointer
+PASS MIDI_MsgQueue and MIDI_SysExSize
+PASS MIDI_PartSignal defaults to -1
+PASS MIDI_TimeStamp defaults to a valid pointer
+PASS FindMidi
+PASS NextMidi enumerates the node
+PASS DeleteMidi removes the node
+-- test_links
+PASS AddMidiLinkA receiver creates a cluster
+PASS FindCluster
+PASS NextCluster enumerates the cluster
+PASS MidiLinkConnected: receiver alone
+PASS MLINK_Name is the caller's pointer
+PASS MLINK_Location
+PASS channel and event masks default to all
+PASS MLINK_Priority defaults to 0
+PASS 41.1 does not count MLINK_Comment
+PASS MidiLinkConnected: sender and receiver
+PASS MLINK_Location moves a link; the empty cluster goes
+PASS RemoveMidiLink removes the empty cluster
+-- test_messages
+PASS PutMidi reaches a receiver
+PASS the receiver's MIDI_TimeStamp stamps the message
+PASS every receiver gets it
+PASS GetMidi is empty afterwards
+PASS messages arrive in order
+PASS MLINK_ChannelMask filters channels
+PASS MLINK_EventMask filters message types
+-- test_sysex
+PASS PutSysEx delivers an F0 message
+PASS QuerySysEx gives the length
+PASS GetSysEx copies the message
+PASS SkipSysEx skips to the next message
+FAIL SysEx exactly matching MIDI_SysExSize fits
+FAIL oversized SysEx reports CMEF_SysExTooBig, not CMEF_SysExFull
+PASS oversized SysEx leaves no partial message
+PASS a normal message arrives after oversized SysEx
+-- test_errors
+PASS WaitMidi returns FALSE with an error pending
+PASS a full queue sets CMEF_BufferFull
+PASS GetMidiErr clears the error
+FAIL MIDI_ErrFilter hides an error from WaitMidi
+FAIL MIDI_ErrFilter hides an error from GetMidiErr
+-- test_parse
+PASS ParseMidi with running status
+FAIL byte-wise oversized SysEx reports CMEF_SysExTooBig
+PASS byte-wise oversized SysEx leaves no partial message
+PASS byte-wise input recovers after oversized SysEx
+-- test_msgtypes
+PASS MidiMsgLen
+PASS MidiMsgType
+-- test_notify
+PASS ClusterNotify signals a new cluster
+PASS ClusterNotify does not signal a link joining a cluster
+PASS ClusterNotify does not signal a link leaving a cluster
+PASS ClusterNotify signals a cluster going
+PASS EndClusterNotify stops signals
+-- test_driver
+PASS a driver's ports have their clusters
+PASS a sender to a driver port opens it
+PASS PutMidi to a driver port returns
+PASS a receiver on a driver port is connected
+PASS a driver's cluster outlives its links
+-- test_loopback
+SKIP loopback ports: no DEVS:Midi/loopback
+-- test_rethink_stub
+PASS RethinkCAMD returns 0
+-- test_notify_locked
+PASS Start/EndClusterNotify while holding LockCAMD
+camdcompat: 54 passed, 5 failed, 1 skipped

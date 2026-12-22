@@ -1,0 +1,9 @@
+PASS debugdriver is not loaded at start
+PASS the client waits in its own cluster
+PASS the driver file is written
+FAIL CAMD loads it by itself and connects the waiting receiver
+FAIL the driver's other ports appear
+PASS no duplicate of the client's cluster
+PASS the waiting sender reaches the driver
+FAIL rewriting the file loads nothing again
+DRIVERWATCH: 3 failures

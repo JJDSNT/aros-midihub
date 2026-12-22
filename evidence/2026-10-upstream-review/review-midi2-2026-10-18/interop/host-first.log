@@ -1,0 +1,8 @@
+listening port=5873
+established slot=0 role=host peer="NetUMP peer" id="netump-1"
+sent
+midi from=0 903c64
+midi from=0 803c40
+midi from=0 b00764
+midi from=0 f07d0102030405060708090af7
+closed slot=0

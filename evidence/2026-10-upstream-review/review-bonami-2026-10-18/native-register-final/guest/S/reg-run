@@ -1,0 +1,20 @@
+FailAt 21
+CD SYS:System/Network/AROSTCP
+Path C S ADD QUIET
+Run >NIL: QUIET AROSTCP
+WaitForPort AROSTCP
+Wait 8
+Run >SYS:reg-main.log SYS:Extras/aros-midihub/C/dnssd -R "Reg Test" _regtest._udp . 5000 "name=Two Words" "path=/a" plain
+Wait 4
+SYS:Extras/aros-midihub/C/dnssd >SYS:reg-dup.log -R "Reg Test" _regtest._udp . 5009
+Run >SYS:reg-upd.log SYS:Extras/aros-midihub/C/dnssd -U "Upd Test" _regtest._udp . 5001 5002 "v=2" "note=new text"
+Run >SYS:reg-proxy.log SYS:Extras/aros-midihub/C/dnssd -P "Proxy Test" _regtest._udp . 5003 printer 192.168.166.77 "k=v"
+Run >SYS:reg-gone.log SYS:Extras/aros-midihub/C/dnssd -X "Gone Test" _regtest._udp . 5004
+Wait 16
+Break `Status COMMAND=SYS:Extras/aros-midihub/C/dnssd` C
+Wait 1
+Break `Status COMMAND=SYS:Extras/aros-midihub/C/dnssd` C
+Wait 1
+Break `Status COMMAND=SYS:Extras/aros-midihub/C/dnssd` C
+Wait 3
+Shutdown

@@ -1,0 +1,6 @@
+C:WatchProbe >SYS:w.log
+Echo >SYS:after-probe.log probe-finished
+Avail FLUSH >NIL:
+Echo >SYS:after-flush.log flushed
+Echo >SYS:done.log done
+Shutdown

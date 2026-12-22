@@ -1,0 +1,4 @@
+C:StallProbe RC >NIL:
+Avail FLUSH >NIL:
+Echo >SYS:done.log done
+Shutdown

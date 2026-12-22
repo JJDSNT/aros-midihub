@@ -1,0 +1,2 @@
+FAIL line 75: ReadMDNSEvent(ref, &event) == MDNSERR_NOENGINE
+BONAMI-DISCOVERY: FAIL (1 failures; browse, resolve, TXT, cancel, restart)

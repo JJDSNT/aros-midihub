@@ -1,0 +1,3 @@
+session "arosbox", 0 invitations refused
+applemidi.0 "Node peer": in 4 messages in 1 packets, 0 lost; out 0 messages in 0 packets; timed 4, late 0; SysEx dropped 0; journals omitted 0; undefined 0
+applemidi.3 "Kept peer": in 4 messages in 1 packets, 0 lost; out 17 messages in 17 packets; timed 4, late 4; SysEx dropped 0; journals omitted 0; undefined 0

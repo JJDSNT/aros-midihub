@@ -1,0 +1,140 @@
+[Bootstrap] RAM memory block allocated: 0x411c2000 - 0x511c2000 (268435456 bytes)
+[Bootstrap] Entering kernel at 0x40519000...
+[KRN] Protecting host process stack (0x00007ffd00c1d760 - 0x00007ffd00c27760)
+Xlib:  extension "XFree86-VidModeExtension" missing on display ":99".
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.dbg..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/upper.INFO..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.dbg..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/upper.INFO..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.dbg..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/mixed.DbG..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/upper.INFO..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.dbg..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/mixed.DbG..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/upper.INFO..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.dbg..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/mixed.DbG..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/notdriver..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/upper.INFO..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.dbg..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/mixed.DbG..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/upper.INFO..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.dbg..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/mixed.DbG..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.info.driver..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/upper.INFO..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.dbg..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/mixed.DbG..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/upper.INFO..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.dbg..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/mixed.DbG..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.dbg.bak..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/upper.INFO..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.dbg..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/mixed.DbG..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/upper.INFO..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.dbg..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/mixed.DbG..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000042d5d200 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000042cd9170 -> 'EMU:')
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/upper.INFO..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.dbg..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/mixed.DbG..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/debugdriver..
+camd.library: drivers.c/LoadDriver - It was a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000042cd6d40 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000042f21df0 -> 'EMU:')
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/upper.INFO..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.dbg..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/mixed.DbG..
+camd.library: drivers.c/LoadDriver - It was not a success..
+camd.library: drivers.c/LoadDriver - trying to open DEVS:Midi/device.info..
+camd.library: drivers.c/LoadDriver - It was not a success..
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000042f179d0 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 000000004229c130 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000042a449c0 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 000000004229ef00 -> 'EMU:')

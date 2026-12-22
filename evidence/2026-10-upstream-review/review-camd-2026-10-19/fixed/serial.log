@@ -1,0 +1,24 @@
+[Bootstrap] RAM memory block allocated: 0x4071b000 - 0x5071b000 (268435456 bytes)
+[Bootstrap] Entering kernel at 0x40438000...
+[KRN] Protecting host process stack (0x00007ffd91e52270 - 0x00007ffd91e5c270)
+Xlib:  extension "XFree86-VidModeExtension" missing on display ":99".
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/networkmidi2..
+camd.library: drivers.c/LoadDriver - It was a success..
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/portwatch..
+camd.library: drivers.c/LoadDriver - It was a success..
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/hostmidi..
+camd.library: drivers.c/LoadDriver - It was a success..
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/applemidi..
+camd.library: drivers.c/LoadDriver - It was a success..
+camd.library: drivers.c/LoadDriver - trying to open devs:Midi/debugdriver..
+camd.library: drivers.c/LoadDriver - It was a success..
+PORTWATCH: OpenPort 0
+PORTWATCH-STEP: sender linked yes
+PORTWATCH-STEP: receiver linked yes
+PORTWATCH-STEP: sender removed
+PORTWATCH: ClosePort 0
+PORTWATCH-STEP: receiver removed
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 00000000417f7f00 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 000000004191b750 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000041f4a880 -> 'EMU:')
+[Wanderer:VolumeList]: IconWindowVolumeList__HandleFSUpdate(NotifyMessage @ 0000000041d6dff0 -> 'EMU:')

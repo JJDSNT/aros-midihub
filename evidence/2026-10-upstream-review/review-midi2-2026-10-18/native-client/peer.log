@@ -1,0 +1,20 @@
+listening port=5683
+established slot=0 role=host peer="AROS Net MIDI" id="AROS-kept000000000001"
+sent
+midi from=0 903c64
+midi from=0 803c00
+midi from=0 903e64
+midi from=0 803e00
+midi from=0 904064
+midi from=0 804000
+midi from=0 904164
+midi from=0 804100
+midi from=0 904364
+midi from=0 804300
+midi from=0 904564
+midi from=0 804500
+midi from=0 904764
+midi from=0 804700
+midi from=0 904864
+midi from=0 804800
+midi from=0 f07e7f0601f7

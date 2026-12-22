@@ -1,0 +1,10 @@
+ok: the stack started the service; of two node-rtpmidi peers the one a port is kept for got port 3 and the other port 0, and a CAMD program on each port received its peer's four messages and not the other's
+ok: a scale and a SysEx a CAMD program sent to applemidi.out.3 reached that port's peer and not the other
+ok: NetMIDIStatus prints, for each port, its peer's name and what was counted: four messages in, and seventeen out on the port played to
+skipped: this service was built without discovery, so advertises nothing
+ok: told to stop, it stopped
+ok: the service invited the peer its configuration names, exchanged clocks, and a scale sent to applemidi.out.0 arrived there
+ok: a chord put to CAMD at once reached node-rtpmidi, six notes (23 messages left in 19 packets in this boot)
+ok: its peer absent, then there, gone and back: the service invited it again each time (2 sessions)
+logs: /home/jaime/aros-midihub/build/review-camd-2026-10-19/svc-all
+exit 0

@@ -1,0 +1,13 @@
+PASS a second node links to the cluster
+PASS the watcher's PartSignal fires when it joins
+PASS the watcher's PartHook runs once when it joins
+PASS hook arguments and counts match the documented contract
+PASS the joining node itself is not told
+PASS two participants, both public
+PASS a private link is not a public participant
+PASS hook sees visibility counts already updated
+PASS the watcher is told of the change
+PASS the watcher's PartSignal fires when it leaves
+PASS the watcher's PartHook runs once when it leaves
+PASS one participant left
+PARTPROBE: 0 failures

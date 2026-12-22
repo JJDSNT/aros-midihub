@@ -1,0 +1,11 @@
+PASS SysEx 99 bytes attached
+PASS SysEx 100 bytes attached
+FAIL SysEx 101 bytes attached
+FAIL SysEx 4096 bytes attached
+FAIL SysEx 65536 bytes attached
+FAIL notes 153 bytes attached
+FAIL SysEx 12000 bytes attached full ring
+FAIL SysEx 8192 bytes attached two ports
+FAIL SysEx 8192 bytes attached two ports
+PASS SysEx 65536 bytes detached
+USB-TX: 7 failures

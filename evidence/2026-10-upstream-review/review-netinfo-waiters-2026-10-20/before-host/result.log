@@ -1,0 +1,8 @@
+FAIL no expunge may unload an active waiting opener
+FAIL waiting opener is counted before dropping its lock
+FAIL no expunge may unload an active waiting opener
+FAIL waiting opener is counted before dropping its lock
+FAIL remaining openers still prevent expunge
+FAIL no expunge may unload an active waiting opener
+FAIL waiting opener is counted before dropping its lock
+WAITING-OPEN 32 checks, 7 failures

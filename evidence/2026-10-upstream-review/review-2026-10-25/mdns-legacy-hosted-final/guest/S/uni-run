@@ -1,0 +1,11 @@
+FailAt 21
+CD SYS:System/Network/AROSTCP
+Path C S ADD QUIET
+Run >NIL: QUIET AROSTCP
+WaitForPort AROSTCP
+Wait 6
+Run >NIL: SYS:Extras/aros-midihub/C/BonamiProbe REGISTER UniSvc TYPE _bonamiuni._udp PORT 5004 SECONDS 70
+Run >NIL: SYS:Extras/aros-midihub/C/BonamiProbe REGISTER UniSvc2 TYPE _bonamiuni._udp PORT 5005 SECONDS 70
+Echo "registered" >SYS:uni-registered.log
+Wait 66
+Shutdown
