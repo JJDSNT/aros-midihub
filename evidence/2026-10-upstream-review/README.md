@@ -12,5 +12,6 @@ mDNS and netinfo.device reviews. They were in the ignored `build/` until
   request snapshots. The branches used are in AROS, in the fork JJDSNT/AROS or
   in the local bundle described in `docs/camd43-dnssd2-preservation.md`.
 - Network captures are kept locally, not published.
+- The host name and addresses outside the test network were replaced.
 
 The logs are raw. The conclusions are in the documents under `docs/`.
