@@ -1,0 +1,44 @@
+/* The MT-32's rhythm keys at power-on, and the General MIDI percussion key that stands for each.
+ *
+ * MT32_KEY(key, name, GM key, grade, reason)
+ *
+ * Keys and names: MT-32 Owner's Manual, p. 13. The keys left out have no sound there.
+ * GM keys: General MIDI System Level 1, table 3. Grades as in mt32gm_instruments.def.
+ *
+ * Every entry was chosen by the separate implementing agent on 2026-12-24 from the names alone.
+ * NOBODY HAS LISTENED TO THEM. Whoever changes one adds their name, the date and the reason. */
+
+MT32_KEY(35, "Acou BD", 35, SAME, "acoustic bass drum")
+MT32_KEY(36, "Acou BD", 36, SAME, "bass drum; the MT-32 has one sound on both keys, GM two")
+MT32_KEY(37, "Rim Shot", 37, NEAR, "side stick is the nearest stroke on the rim")
+MT32_KEY(38, "Acou SD", 38, SAME, "acoustic snare")
+MT32_KEY(39, "Hand Clap", 39, SAME, "hand clap")
+MT32_KEY(40, "Elec SD", 40, SAME, "electric snare")
+MT32_KEY(41, "Acou Low Tom", 41, SAME, "lowest pair of toms: low floor tom")
+MT32_KEY(42, "Clsd Hi Hat", 42, SAME, "closed hi-hat")
+MT32_KEY(43, "Acou Low Tom", 43, SAME, "lowest pair of toms: high floor tom")
+MT32_KEY(44, "Open Hi Hat 2", 46, SAME, "an open hi-hat; GM's key 44 is the pedal hi-hat")
+MT32_KEY(45, "Acou Mid Tom", 45, SAME, "middle pair of toms: low tom")
+MT32_KEY(46, "Open Hi Hat 1", 46, SAME, "open hi-hat")
+MT32_KEY(47, "Acou Mid Tom", 47, SAME, "middle pair of toms: low-mid tom")
+MT32_KEY(48, "Acou Hi Tom", 48, SAME, "highest pair of toms: hi-mid tom")
+MT32_KEY(49, "Crash Cym", 49, SAME, "crash cymbal")
+MT32_KEY(50, "Acou Hi Tom", 50, SAME, "highest pair of toms: high tom")
+MT32_KEY(51, "Ride Cym", 51, SAME, "ride cymbal")
+MT32_KEY(54, "Tambourine", 54, SAME, "tambourine")
+MT32_KEY(56, "Cowbell", 56, SAME, "cowbell")
+MT32_KEY(60, "High Bongo", 60, SAME, "high bongo")
+MT32_KEY(61, "Low Bongo", 61, SAME, "low bongo")
+MT32_KEY(62, "Mt High Conga", 62, SAME, "muted high conga")
+MT32_KEY(63, "High Conga", 63, SAME, "open high conga")
+MT32_KEY(64, "Low Conga", 64, SAME, "low conga")
+MT32_KEY(65, "High Timbale", 65, SAME, "high timbale")
+MT32_KEY(66, "Low Timbale", 66, SAME, "low timbale")
+MT32_KEY(67, "High Agogo", 67, SAME, "high agogo")
+MT32_KEY(68, "Low Agogo", 68, SAME, "low agogo")
+MT32_KEY(69, "Cabasa", 69, SAME, "cabasa")
+MT32_KEY(70, "Maracas", 70, SAME, "maracas")
+MT32_KEY(71, "Smba Whis S", 71, SAME, "short samba whistle")
+MT32_KEY(72, "Smba Whis L", 72, SAME, "long samba whistle")
+MT32_KEY(73, "Quijada", 58, NEAR, "a jawbone rattle; the vibraslap was made to replace it, and GM's 73 is a guiro")
+MT32_KEY(75, "Claves", 75, SAME, "claves")

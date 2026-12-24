@@ -42,13 +42,14 @@ test-components:
 test-discovery:
 	CC='$(CC)' tools/test-discovery-fixtures.sh
 
-test: test-components test-discovery build/config-test build/protocol-test build/applemidi-test build/blemidi-class-test build/routes-test build/mt32-memory-test build/ump-test build/midici-test build/midici-concurrency-test build/netmidi2-test build/camd-endpoint-core-test build/camd-provider-contract-test build/camd-legacy-driver-adapter-test build/camd-legacy-port-refs-test build/camd-native-event-queue-test build/camd-native-event-pump-test build/camd-native-event-worker-test build/camd-native-worker-fanout-test build/camd-legacy-output-backend-test build/camd-identity-map-test build/camd-identity-file-test build/camd-identity-store-recovery-test build/camd-legacy-identity-set-test build/camd-app-endpoint-test
+test: test-components test-discovery build/config-test build/protocol-test build/applemidi-test build/blemidi-class-test build/routes-test build/mt32-memory-test build/mt32gm-test build/ump-test build/midici-test build/midici-concurrency-test build/netmidi2-test build/camd-endpoint-core-test build/camd-provider-contract-test build/camd-legacy-driver-adapter-test build/camd-legacy-port-refs-test build/camd-native-event-queue-test build/camd-native-event-pump-test build/camd-native-event-worker-test build/camd-native-worker-fanout-test build/camd-legacy-output-backend-test build/camd-identity-map-test build/camd-identity-file-test build/camd-identity-store-recovery-test build/camd-legacy-identity-set-test build/camd-app-endpoint-test
 	./build/protocol-test
 	./build/applemidi-test
 	./build/config-test
 	./build/blemidi-class-test
 	./build/routes-test
 	./build/mt32-memory-test
+	./build/mt32gm-test
 	./build/ump-test
 	./build/midici-test
 	./build/midici-concurrency-test
@@ -286,10 +287,18 @@ build/mt32-memory-test build/mt32-memory-sanitized: tests/mt32_memory.c src/mt32
 	mkdir -p build
 	$(CC) $(CPPFLAGS) $(if $(findstring sanitized,$@),$(SANITIZE),$(CFLAGS)) -o $@ tests/mt32_memory.c src/mt32_memory.c
 
+MT32GM_SOURCES = src/mt32gm.c src/mt32_memory.c
+build/mt32gm-test build/mt32gm-sanitized: tests/mt32gm.c $(MT32GM_SOURCES) $(wildcard src/mt32gm_*.def) \
+                                          include/midihub/mt32gm.h include/midihub/mt32.h
+	mkdir -p build
+	$(CC) $(CPPFLAGS) $(if $(findstring sanitized,$@),$(SANITIZE),$(CFLAGS)) -o $@ tests/mt32gm.c $(MT32GM_SOURCES)
+
 # Both builds of its tests; it needs nothing outside this directory.
-test-mt32: build/mt32-memory-test build/mt32-memory-sanitized
+test-mt32: build/mt32-memory-test build/mt32-memory-sanitized build/mt32gm-test build/mt32gm-sanitized
 	./build/mt32-memory-test
 	./build/mt32-memory-sanitized
+	./build/mt32gm-test
+	./build/mt32gm-sanitized
 
 # Test the actual AROS class, including the pending codec follow-up #1735,
 # rather than maintaining a second codec here. Override for another tree.
