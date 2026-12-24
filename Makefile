@@ -33,7 +33,7 @@ HEADERS = include/netmidi/limits.h include/netmidi/ports.h include/netmidi/text.
           ports/aros/midihub/netmidid.h \
           ports/aros/camd_bridge.h
 
-.PHONY: fuzz test test-mt32 test-blemidi-class test-components test-discovery check-patches test-network test-synth test-synth-fluid demo m68k synth-m68k clean
+.PHONY: fuzz test test-mt32 test-mt32-aros mt32-m68k test-blemidi-class test-components test-discovery check-patches test-network test-synth test-synth-fluid demo m68k synth-m68k clean
 
 test-components:
 	CC='$(CC)' CFLAGS='$(CFLAGS)' python3 tools/check-netmidi-components.py
@@ -300,6 +300,10 @@ test-mt32: build/mt32-memory-test build/mt32-memory-sanitized build/mt32gm-test 
 	./build/mt32gm-test
 	./build/mt32gm-sanitized
 
+# The converter as a CAMD service, inside Linux-hosted AROS. AROS_PAIR is optional.
+test-mt32-aros:
+	tools/mt32-service-hosted.sh $(AROS_PAIR)
+
 # Test the actual AROS class, including the pending codec follow-up #1735,
 # rather than maintaining a second codec here. Override for another tree.
 BTMIDI_CLASS ?= $(firstword $(wildcard build/btmidi-codec/rom/bluetooth/classes/btmidi $(HOME)/AROS-btmidi/rom/bluetooth/classes/btmidi) $(HOME)/AROS/rom/bluetooth/classes/btmidi)
@@ -340,6 +344,13 @@ test-synth-fluid: build/synth-render-fluid
 	./build/synth-render-fluid soundfonts/GeneralUser-GS/GeneralUser-GS.sf2 build/generaluser-fluid-test.wav fluid
 
 synth-m68k: build/synth-render-m68k
+
+mt32-m68k: build/MIDIHubMT32-m68k
+
+build/MIDIHubMT32-m68k: ports/aros/mt32_service.c ports/aros/mt32_control.h $(MT32GM_SOURCES) \
+                        $(wildcard src/mt32gm_*.def) include/midihub/mt32gm.h include/midihub/mt32.h
+	mkdir -p build
+	$(M68K_CC) $(CPPFLAGS) $(M68K_CFLAGS) -o $@ ports/aros/mt32_service.c $(MT32GM_SOURCES)
 
 build/synth-render: tests/synth_render.c src/synth.c include/midihub/synth.h third_party/TinySoundFont/tsf.h
 	mkdir -p build
