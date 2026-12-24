@@ -1,6 +1,6 @@
 # Optional MT-32 to General MIDI converter
 
-**Status:** planned, not started. Optional: no existing milestone depends on it.
+**Status:** MT0 is written and [awaits the owner's review](mt32-gm-specification.md). Optional: no existing milestone depends on it.
 Requested by the project owner on 2026-12-24.
 
 Music written for the Roland MT-32 plays with wrong instruments on a General MIDI (GM)
@@ -38,8 +38,8 @@ It has no dependency on Rigel, m68kemu or JST. An emulated Amiga is one possible
 | `08 00 00` | Timbre memory | Names (ten letters) and parameters of custom timbres |
 | `10 00 00` | System area | Reverb, channel assignment, master volume |
 
-These addresses, and the contents of each area, must be taken again from Roland's manual before
-MT1: they were first noted from other software. A custom timbre is mapped by its name, from a table of
+These addresses were first noted from other software. They have been taken again from Roland's manual, with the
+contents of each area: see the [specification](mt32-gm-specification.md#4-sysex-and-the-memory), which counts, not this table. A custom timbre is mapped by its name, from a table of
 our own.
 
 Also to convert, each to be confirmed in the manual or on a device: direction of panning, bender
@@ -59,6 +59,8 @@ music may start before anything identifies it.
 - Other programs may change timbres while music plays.
 
 ## Steps
+
+The [specification](mt32-gm-specification.md) and its [provenance record](mt32-gm-provenance.md) are the result of MT0.
 
 | | Step | Done when |
 | --- | --- | --- |
