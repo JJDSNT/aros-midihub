@@ -1,9 +1,9 @@
 # Optional MT-32 to General MIDI converter
 
-**Status:** MT0 is written and [awaits the owner's review](mt32-gm-specification.md). The core of
-MT1, MT2 and MT4 is written and passes its tests on a little-endian host: `make test-mt32`. Still missing: a run on a
-big-endian host (MT1), a program that loads its own sounds (MT4), and all of MT3 and MT5, so it cannot be used
-in AROS yet. **Nobody has listened to the result.** Optional: no existing milestone depends on it.
+**Status:** works inside AROS as the service `MIDIHubMT32`, in tests of our own on hosted x86_64 (MT0-MT3 and the
+core of MT4). MT0 still [awaits the owner's review](mt32-gm-specification.md). Not done: a run on a big-endian machine, a
+program that loads its own sounds as a listening test, a place in Preferences, and MT5. **Nobody has listened to the
+result.** Optional: no existing milestone depends on it.
 Requested by the project owner on 2026-12-24.
 
 Music written for the Roland MT-32 plays with wrong instruments on a General MIDI (GM)
@@ -19,13 +19,96 @@ an approximation: it chooses similar GM instruments and does not imitate the MT-
 | 3 | **Conversion** | This converter | Produce sound, or know which source or program it serves |
 | 4 | Synthesis | `MIDIHub Synth`, or a MIDI device | Know about the MT-32 |
 
-The converter is an ordinary CAMD program with a receiver, such as `MIDIHub MT-32 In`,
-and a sender. It is used only where the user routes a source through it. The direct
-route stays available, so a real MT-32 receives the original messages. This keeps the
-[current router](router-processing-future.md) free of transformations; if a processing
-pipeline is built later, the converter's core can move there.
+The converter is a CAMD service with a receiver and a sender. It is used only where the user routes a source through it.
+The direct route stays available, so a real MT-32 receives the original messages.
 
 It has no dependency on Rigel, m68kemu or JST. An emulated Amiga is one possible source.
+
+## Use
+
+```text
+source ----> MIDIHub MT-32 In   [MIDIHubMT32]   MIDIHub MT-32 Out ----> MIDIHub Synth
+source ----> MIDIHub Synth                                              (direct, as before)
+```
+
+Start it, and stop it with `STOP` or Ctrl-C:
+
+```text
+Run >T:MIDIHubMT32.log <NIL: MIDIHUB:C/MIDIHubMT32
+MIDIHUB:C/MIDIHubMT32 STATUS
+MIDIHUB:C/MIDIHubMT32 RESEND
+MIDIHUB:C/MIDIHubMT32 STOP
+```
+
+- **Routes** are made on the Routing page of Preferences, or in `ENV:MidiHub/Routes` (fields separated by tabs) followed by
+  `MIDIHubRouter RELOAD`. For a keyboard or a network source two are needed; a program that can choose its CAMD output sends to
+  `MIDIHub MT-32 In` itself, and needs only the second:
+
+  ```text
+  route	1	1	applemidi.in.0	MIDIHub MT-32 In
+  route	1	1	MIDIHub MT-32 Out	MIDIHub Synth
+  ```
+
+  Remove a direct route from the same source to the synthesizer, or both will play.
+- **To leave it out**, route the source to `MIDIHub Synth` again. Nothing else changes.
+- `STATUS` says whether both sides are connected, what was received, sent, ignored and lost, and lists every sound that was
+  substituted and by what. The same list is printed when the service ends.
+- `RESEND` sends instruments, volumes and the rest of the state again. It is needed only when a synthesizer was started
+  *behind* the router after the music had begun: a receiver that joins `MIDIHub MT-32 Out` itself gets it without asking.
+- Options at the start: `--bender-range 0-24` (semitones until a program sets it) and `--instrument 1-128` (for unknown sounds).
+- Start it before the program that plays: SysEx sent earlier is not seen.
+
+## How it fits into MIDIHub
+
+**A separate CAMD service, connected by ordinary routes.** This is what the project's own decisions ask for:
+[midihub-architecture.md](midihub-architecture.md#routing-model) leaves transformations to specialized CAMD applications, and
+[camd-integration.md](camd-integration.md) keeps client nodes for programs like the synthesizer. It needed no change to
+router, synthesizer or route file.
+
+| Rejected | Why |
+| --- | --- |
+| A processor inside `MIDIHubRouter` | The [pipeline](midi-filters.md) is a future design with open gates; route file, router and Preferences would change for one processor. The core can move there later: it has no input, output or timer of its own |
+| A mode of `MIDIHubSynth` | Only that synthesizer would profit, not a GM module on USB or a network. It would mix responsibilities 3 and 4 |
+| A driver in `DEVS:Midi` | Drivers are for transports. CAMD loads each one, so it would not be optional |
+| Its own setting for the destination | The router already keeps routes and waits for endpoints; there would be two places to look |
+
+| Convention | Taken from | Here |
+| --- | --- | --- |
+| Clusters, node | `MIDIHub Synth` | `MIDIHub MT-32 In`, `MIDIHub MT-32 Out`, node `MIDIHub MT-32` |
+| Public port, one instance | `MIDIHub.Router`, `MIDIHub.Synth` | `MIDIHub.MT32`; a second start is refused, with result 20 |
+| Control | The router's message and `STATUS`, `STOP`; the synthesizer's Ctrl-C to the port's task | Both |
+| Options | The synthesizer's `--name value` | The same. No file in `ENV:` yet |
+| Queues | The router: 1024 messages, 65536 bytes of SysEx | The same. The MT-32's whole memory is about 20000 bytes |
+| Priority and stack | Neither service sets one | The same; its 33 KB of state are allocated, not on the stack |
+| Installation | `MIDIHUB:C`, MetaMake target of its own | `contrib-aros-midihub-mt32`. Nothing starts it |
+
+### What the service does beside the core
+
+- **Order and delay.** Each message is converted and sent before the next is read. There is no timer. Nothing is printed while music
+  plays, since a console can stop whoever writes to it: substitutions are kept for `STATUS`.
+- **SysEx** of up to 256 data bytes is read whole. Longer ones, which an MT-32 cannot take, foreign and damaged ones are counted as
+  ignored. If CAMD had no room for one, it is counted as lost.
+- **Overflow.** CAMD gives a node nothing more after its message queue was full, until the node reads its error. SysEx that arrives
+  meanwhile stays behind and would be mistaken for the next one. The service reads the error, renews its queues, ends all notes, because
+  note offs may be missing, and reports it. A lost setup cannot be recovered: start the program again.
+- **Clock, start, stop, song position:** not received, as an MT-32 does not know them.
+- **Active Sensing is dropped too**, although an MT-32 knows it. Forwarding it would be wrong: the synthesizer would expect it in
+  time, also while a long SysEx is converted to nothing. Watching it needs a timer. The result: if a cable is pulled while
+  a note sounds, it goes on, as on the direct route to `MIDIHub Synth`; `STOP` ends it.
+- **End.** Input is closed first; then held notes get note offs, and controllers go back.
+
+### Limits, and the next steps for Preferences
+
+- **Loop:** the router refuses circular routes, but does not know that `In` leads to `Out`. A route from `MIDIHub MT-32 Out` back to
+  `MIDIHub MT-32 In` is accepted and repeats notes without end. `MIDIHubMT32 STOP` ends it. The check in `src/routes.c` could learn this.
+- **`MIDIHubSynth` and `MIDIHubRouter` do not read CAMD's error.** After an overflow of their own (254 and 1022 waiting messages) they receive
+  nothing until they are started again. Seen with the synthesizer in AROS on 2026-12-24: of 1000 notes at once it took 254, and none of
+  7 later ones. For the router this follows from its source, and was not tried. It also happens without the converter, which sends up to 143 messages at once, at a
+  reset. The correction belongs in those services: a call of `GetMidiErr()` when the queue is empty, and new queues, as here.
+- **Preferences** can already route to and from it, and shows both ends as `Software`. To start, stop and see it there, the box for the synthesizer is the
+  model: installed, running, **Start**, **Stop**, **Start at boot** (`ENVARC:MidiHub/MT32AtBoot`, off unless `1`, with its lines in `Package-Startup` before the
+  router's), and the list of substitutions from `ports/aros/mt32_control.h`. This was left out here because Preferences needs CAMD 42, which the
+  current central SDK does not have, so that it could not have been compiled, let alone tried.
 
 ## Two methods
 
@@ -70,13 +153,19 @@ The [specification](mt32-gm-specification.md) and its [provenance record](mt32-g
 | MT0 | Specification and its provenance record, by somebody who has not seen other converters | Every statement has a permitted source; reviewed by the owner |
 | MT1 | Copy of the MT-32's memory from SysEx, in portable C without AROS calls | Byte-vector tests pass on little- and big-endian hosts; a wrong checksum, length or address changes nothing |
 | MT2 | Method 1, with panning, bender range and drum keys | Recorded input gives the expected output messages, in order and without added delay |
-| MT3 | CAMD program: explicit route, complete SysEx reception, all notes off at the end | Runs inside AROS between two CAMD clients, and closes cleanly while notes are held |
+| MT3 | CAMD service: explicit route, complete SysEx reception, all notes off at the end | Runs inside AROS between two CAMD clients, and closes cleanly while notes are held |
 | MT4 | Method 2 with a names table; unmapped timbres reported | One program that loads its own sounds plays, with a list of what was not mapped |
 | MT5 | Optional profiles in a text file | A mapping can be corrected without compiling |
 
-MT1 and MT2 need only MT0. MT3 needs the native test of `MIDIHubSynth` in
-[the README's milestones](../README.md#next-milestones). Large SysEx messages must fit CAMD's
-receive buffers: the MT-32 uses up to 256 data bytes in one.
+### Tests
+
+- `make test-mt32`: the core, on the build machine, also with sanitizers.
+- `make test-mt32-aros`: the service inside hosted AROS, in an overlay on the central SDK's system. The first boot has two CAMD clients of the test
+  around the converter: every output is compared byte by byte, with the MT-32's whole memory sent at once, bursts, an overflow, late receivers, repeated starts, and what is
+  left behind. The second plays from a source through the router, the converter and the router into the real `MIDIHub Synth`, which must count exactly the
+  expected messages. There is no sound. It needs the submodules `third_party/TinySoundFont` and `soundfonts/GeneralUser-GS`.
+- `make mt32-m68k`: compiles the service for m68k; it was not run there.
+- Not tried: too little memory, and the MetaMake target in a full AROS build (its expansion was checked).
 
 ## Clean implementation
 

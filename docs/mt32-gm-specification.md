@@ -90,7 +90,7 @@ channels. With power-on settings, channel numbers are unchanged.
 5. Key shift is added after the key has been moved into 12-108, and a result outside 0-127 is moved by octaves. The order is **unconfirmed**.
 6. A note off uses the key that its note on had in the output, also when the settings have changed in between.
 7. What the MT-32 does not recognise is dropped, as are messages on channels without a part. Active
-   sensing needs a clock, which the core does not have: it is left to the program around it (MT3).
+   Sensing needs a clock, which the core does not have. The service drops it too, for [reasons of its own](mt32-gm-converter.md#what-the-service-does-beside-the-core).
 
 ## 3. Messages for the rhythm part
 

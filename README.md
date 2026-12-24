@@ -240,6 +240,10 @@ the normal AROS build reports that the backend is unavailable.
 The [live synthesizer guide](docs/synth-camd.md) gives the build and CAMD
 probe commands. Live AHI playback remains to be tested in AROS.
 
+Music written for the Roland MT-32 plays with wrong instruments on a General MIDI SoundFont. The optional service
+`MIDIHubMT32` converts it on the way: a source is routed to `MIDIHub MT-32 In`, and `MIDIHub MT-32 Out` to the synthesizer. See
+[the converter's guide](docs/mt32-gm-converter.md#use).
+
 TinySoundFont is a small SoundFont2 synthesizer implementation written in C/C++ and designed to be embedded directly into applications.
 
 The synthesizer layer should allow:

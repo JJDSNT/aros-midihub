@@ -6,7 +6,7 @@ Required by the [clean implementation policy](mt32-gm-converter.md#clean-impleme
 
 | Who | Work | Had access to |
 | --- | --- | --- |
-| Separate implementing agent, 2026-12-24 | Specification, tables, code and tests of MT0, MT1, MT2 and the core of MT4 | What is listed below. Not the survey, nor source, tables or documentation of another converter or of an MT-32 emulator |
+| Separate implementing agent, 2026-12-24 | Specification, tables, code and tests of MT0-MT3 and the core of MT4 | What is listed below. Not the survey, nor source, tables or documentation of another converter or of an MT-32 emulator |
 | Author of the plan and survey | The plan, and the message that started the work | Other converters. Excluded from specification, tables and code |
 
 The implementing agent is an AI model with general knowledge from training, which cannot be listed. It did not
@@ -41,6 +41,13 @@ Downloaded on 2026-12-24, except M1. The manuals are image scans and were read b
 - M1 asks for an account at `midi.org`, so it was not downloaded; the owner named their own copy on the same day. Before that, two public pages of `midi.org` were read
   (*Summary of MIDI 1.0 Messages*, *MIDI 1.0 Control Change Messages*); no statement rests on them.
 
+## The CAMD service
+
+`ports/aros/mt32_service.c` follows `ports/aros/router.c` and `synth_service.c` of this repository. How CAMD handles queues and errors was read in
+the AROS source of `camd.library` 41.2 (revision `d02e9b6ff6`, `workbench/libs/camd`). `tools/mt32-service-hosted.sh` was written after reading how two test scripts of
+another project of the owner start hosted AROS in an overlay. A message with the task told that three names of custom sounds from a game got the default
+instrument; the list of words was not changed for them.
+
 ## Contact with excluded material
 
 None was opened. One web search for Roland's manual returned a list with a forum thread (vogons.org, described as
@@ -58,5 +65,5 @@ Chosen from names only, **without listening**. They were not compared with any o
 
 ## Test material
 
-All messages in `tests/mt32_memory.c` and `tests/mt32gm.c` were written for the tests, from the specification, and are under the project's
+All messages in `tests/mt32_memory.c`, `tests/mt32gm.c` and `tests/aros/mt32_service.c` were written for the tests, from the specification, and are under the project's
 MIT licence. Three SysEx examples are short byte strings printed in Roland's manuals (MI p.11, p.13, CM p.29). No music or data from a game was used.
