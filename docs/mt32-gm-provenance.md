@@ -38,7 +38,7 @@ Downloaded on 2026-12-24, except M1. The manuals are image scans and were read b
 - Small overview images of the MT-32, CM-32L, CM-64, D-110 and SC-55 manuals were made to find pages.
 - The SC-55's own table of MT-32 sounds (p.69) was left unread on purpose: it is Roland's arrangement of a GM-era module for the same task.
 - GM: the page gives a direct link to the file, and also invites readers to join for downloads. The file opened without an account.
-- M1 asks for an account at `midi.org`, so it was not downloaded; the owner named his copy on the same day. Before that, two public pages of `midi.org` were read
+- M1 asks for an account at `midi.org`, so it was not downloaded; the owner named their own copy on the same day. Before that, two public pages of `midi.org` were read
   (*Summary of MIDI 1.0 Messages*, *MIDI 1.0 Control Change Messages*); no statement rests on them.
 
 ## Contact with excluded material
