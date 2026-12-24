@@ -64,7 +64,7 @@ static int contains_ci(CONST_STRPTR text, CONST_STRPTR needle)
 
 static CONST_STRPTR endpoint_transport(CONST_STRPTR name)
 {
-    if (contains_ci(name, "synth")) return "Software";
+    if (contains_ci(name, "synth") || contains_ci(name, "midihub mt-32")) return "Software";
     /* the transports' drivers in DEVS:Midi: <driver>.in.<n>, <driver>.out.<n> */
     if (!strncmp(name, "applemidi.", 10)) return "AppleMIDI";
     if (!strncmp(name, "networkmidi2.", 13)) return "Network MIDI 2.0";

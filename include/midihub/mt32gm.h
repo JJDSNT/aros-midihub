@@ -83,6 +83,13 @@ void mh_mt32gm_begin(struct mh_mt32gm *gm);
 
 enum mh_mt32gm_result mh_mt32gm_message(struct mh_mt32gm *gm, const uint8_t *message, size_t length);
 
+/* Send each part's instrument, volume, pan, bender range and tuning again, for a synthesizer that
+ * was not there before. Notes and other controllers are left alone. */
+void mh_mt32gm_refresh(struct mh_mt32gm *gm);
+
+/* End the notes that are held: some of their note offs may have been lost. */
+void mh_mt32gm_notes_off(struct mh_mt32gm *gm);
+
 /* End all notes and set the controllers back. */
 void mh_mt32gm_end(struct mh_mt32gm *gm);
 

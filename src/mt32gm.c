@@ -384,6 +384,14 @@ static void update(struct mh_mt32gm *gm, unsigned part)
     }
 }
 
+static void update_all(struct mh_mt32gm *gm, unsigned part)
+{
+    struct mh_mt32gm_sent *sent = &gm->sent[part];
+
+    sent->instrument = sent->volume = sent->pan = sent->bender_range = sent->fine_tune = -1;
+    update(gm, part);
+}
+
 /* ---- notes ---- */
 
 /* Section 2, decision 5. Rhythm keys do not come here. */
@@ -609,12 +617,25 @@ void mh_mt32gm_begin(struct mh_mt32gm *gm)
     memset(gm->told_timbre, 0, sizeof(gm->told_timbre));
     memset(gm->told_key, 0, sizeof(gm->told_key));
     for (part = 0; part < MH_MT32_ALL_PARTS; ++part) {
-        struct mh_mt32gm_sent *sent = &gm->sent[part];
-
-        sent->instrument = sent->volume = sent->pan = sent->bender_range = sent->fine_tune = -1;
         reset_controllers(gm, part);
-        update(gm, part);
+        update_all(gm, part);
     }
+}
+
+void mh_mt32gm_refresh(struct mh_mt32gm *gm)
+{
+    unsigned part;
+
+    for (part = 0; part < MH_MT32_ALL_PARTS; ++part)
+        update_all(gm, part);
+}
+
+void mh_mt32gm_notes_off(struct mh_mt32gm *gm)
+{
+    unsigned part;
+
+    for (part = 0; part < MH_MT32_ALL_PARTS; ++part)
+        all_notes_off(gm, part);
 }
 
 enum mh_mt32gm_result mh_mt32gm_message(struct mh_mt32gm *gm, const uint8_t *message, size_t length)

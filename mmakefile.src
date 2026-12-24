@@ -15,6 +15,7 @@ include $(SRCDIR)/config/aros.cfg
 #MM      contrib-aros-midihub-netreload \
 #MM      contrib-aros-midihub-mcastjoin \
 #MM      contrib-aros-midihub-synth \
+#MM      contrib-aros-midihub-mt32 \
 #MM      contrib-aros-midihub-router \
 #MM      contrib-aros-midihub-prefs \
 #MM      contrib-aros-midihub-drawer-icons \
@@ -345,6 +346,14 @@ targetdir=$(MIDIHUB_PACKAGE)/C
 %build_prog mmake=contrib-aros-midihub-synth \
     progname=MIDIHubSynth \
     files="$(MIDIHUB_ROOT)/ports/aros/synth_service $(MIDIHUB_ROOT)/src/synth" \
+    targetdir=$(MIDIHUB_PACKAGE)/C
+
+# The optional MT-32 to General MIDI converter. Nothing starts it: a user
+# does, and routes MIDI through it.
+%build_prog mmake=contrib-aros-midihub-mt32 \
+    progname=MIDIHubMT32 \
+    files="$(MIDIHUB_ROOT)/ports/aros/mt32_service \
+           $(MIDIHUB_ROOT)/src/mt32gm $(MIDIHUB_ROOT)/src/mt32_memory" \
     targetdir=$(MIDIHUB_PACKAGE)/C
 
 # The bank is large and has a separate license, so this target is opt-in.

@@ -348,6 +348,22 @@ static void tune(void)
     CHECK(told == 0);
 }
 
+/* What a program around the core needs when a synthesizer joins late, or input was lost. */
+static void again(void)
+{
+    start(NULL);
+    CHECK(converts("c1 30, 91 40 40, 92 41 40", "c1 30, 91 40 40, 92 41 40"));
+    clear();
+    mh_mt32gm_refresh(&gm);
+    CHECK(begins("c1 30, b1 07 64, b1 0a 40, b1 65 00, b1 64 00, b1 06 02, b1 26 00, "
+                 "b1 65 00, b1 64 01, b1 06 40, b1 26 00, c2 30, "));
+    CHECK(sounding[1][0x40] == 1 && sounding[2][0x41] == 1);
+    clear();
+    mh_mt32gm_notes_off(&gm);
+    CHECK(begins("81 40 40, b1 7b 00, 82 41 40, b2 7b 00, b3 7b 00, "));
+    CHECK(sounding[1][0x40] == 0 && sounding[2][0x41] == 0);
+}
+
 static void reported(void)
 {
     static const uint8_t to_rhythm[2] = {3, 4};
@@ -532,6 +548,7 @@ int main(void)
     patches();
     faults();
     tune();
+    again();
     reported();
     custom_names();
     random_stream();
