@@ -2,7 +2,7 @@
 
 **Status:** works inside AROS as the service `MIDIHubMT32`, in tests of our own on hosted x86_64 (MT0-MT3 and the
 core of MT4). MT0 still [awaits the owner's review](mt32-gm-specification.md). Not done: a run on a big-endian machine, a
-program that loads its own sounds as a listening test, a place in Preferences, and MT5. **Nobody has listened to the
+program that loads its own sounds as a listening test, a place in Preferences, MT5 and MT6. **Nobody has listened to the
 result.** Optional: no existing milestone depends on it.
 Requested by the project owner on 2026-12-24.
 
@@ -156,6 +156,32 @@ The [specification](mt32-gm-specification.md) and its [provenance record](mt32-g
 | MT3 | CAMD service: explicit route, complete SysEx reception, all notes off at the end | Runs inside AROS between two CAMD clients, and closes cleanly while notes are held |
 | MT4 | Method 2 with a names table; unmapped timbres reported | One program that loads its own sounds plays, with a list of what was not mapped |
 | MT5 | Optional profiles in a text file | A mapping can be corrected without compiling |
+| MT6 | Later, optional: [General MIDI 2 output](#general-midi-2-output-mt6), chosen by the user | See there |
+
+### General MIDI 2 output (MT6)
+
+Asked for by the project owner on 2026-12-24; not started. General MIDI Level 1 stays the default.
+
+- **Benefit:** GM2 offers more sounds: variation banks and more drum sets. They may give better choices where GM1 has no good one,
+  the entries graded `POOR` and some graded `NEAR`. It does not solve sounds that a program loads itself.
+- **It depends on the receiver.** To be verified first: what `MIDIHub Synth` does with bank select, and which variations GeneralUser GS holds.
+  A receiver that knows only GM1 may ignore the bank, so each GM2 choice needs a GM1 instrument that is acceptable without it.
+- **Structure:** service, routes and the copy of the MT-32's memory stay as they are. The tables gain a second choice, and the output a bank select.
+- **Source:** the MIDI Association's General MIDI 2 specification, under the same [policy](#clean-implementation) and recorded in the provenance record. It has not been
+  read yet; what is said here about GM2 is to be confirmed in it.
+- **Not the same as MIDI 2.0.** That protocol brings almost nothing here, since the MT-32 only sends MIDI 1.0.
+
+Done when: the two checks of the receiver are recorded; the user can choose GM2, and without that choice the output is the same, byte by byte, as before; every
+GM2 entry has its reason, author and date; tests cover both outputs; and somebody has compared both by listening, with a receiver that has the variations.
+
+### Open problems
+
+Found in the tests in AROS on 2026-12-24, described under [Limits](#limits-and-the-next-steps-for-preferences). Neither is corrected.
+
+1. `MIDIHubSynth` receives nothing more after an overflow of its queue, until it is started again; by its source, `MIDIHubRouter` too. To be corrected in those services.
+2. A route from `MIDIHub MT-32 Out` back to `MIDIHub MT-32 In` is accepted and repeats notes without end.
+
+Questions about the MT-32 itself are in the [specification](mt32-gm-specification.md#9-open-points).
 
 ### Tests
 
