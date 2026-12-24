@@ -341,6 +341,9 @@ playback can be claimed across targets.
   where AROS multicast traffic is reachable.
 - Implement and verify SoundFont modulators and big-endian SF2 loading before
   treating GeneralUser GS as a reliable bank on all targets.
+- Optional, after the synthesizer works inside AROS: a separate
+  [MT-32 to General MIDI converter](docs/mt32-gm-converter.md) that the user
+  can route music through. Transport, routing and synthesis do not change.
 
 ## Interoperability Targets
 

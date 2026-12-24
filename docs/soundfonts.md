@@ -6,6 +6,7 @@ synthesizer. Games written for MT-32 are a separate case:
 [ScummVM can convert MT-32 to GM](https://docs.scummvm.org/en/v2.8.0/advanced_topics/understand_audio.html),
 but the result varies by game. Faithful MT-32 playback requires an emulator
 and ROMs obtained from the user's own module; a GM bank is not a substitute.
+An optional [converter](mt32-gm-converter.md) of our own is planned.
 
 ## Banks considered
 
