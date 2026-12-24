@@ -244,6 +244,8 @@ Music written for the Roland MT-32 plays with wrong instruments on a General MID
 `MIDIHubMT32` converts it on the way: a source is routed to `MIDIHub MT-32 In`, and `MIDIHub MT-32 Out` to the synthesizer. See
 [the converter's guide](docs/mt32-gm-converter.md#use).
 
+`MIDIHubPlay FILE DESTINATION` plays a MIDI file to any of these inputs; see [its guide](docs/midi-play.md).
+
 TinySoundFont is a small SoundFont2 synthesizer implementation written in C/C++ and designed to be embedded directly into applications.
 
 The synthesizer layer should allow:

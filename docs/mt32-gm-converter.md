@@ -56,6 +56,7 @@ MIDIHUB:C/MIDIHubMT32 STOP
 - `RESEND` sends instruments, volumes and the rest of the state again. It is needed only when a synthesizer was started
   *behind* the router after the music had begun: a receiver that joins `MIDIHub MT-32 Out` itself gets it without asking.
 - Options at the start: `--bender-range 0-24` (semitones until a program sets it) and `--instrument 1-128` (for unknown sounds).
+- A MIDI file made for the MT-32 is played with [`MIDIHubPlay`](midi-play.md) to `MIDIHub MT-32 In`.
 - Start it before the program that plays: SysEx sent earlier is not seen.
 
 ## How it fits into MIDIHub
@@ -190,6 +191,8 @@ Questions about the MT-32 itself are in the [specification](mt32-gm-specificatio
   around the converter: every output is compared byte by byte, with the MT-32's whole memory sent at once, bursts, an overflow, late receivers, repeated starts, and what is
   left behind. The second plays from a source through the router, the converter and the router into the real `MIDIHub Synth`, which must count exactly the
   expected messages. There is no sound. It needs the submodules `third_party/TinySoundFont` and `soundfonts/GeneralUser-GS`.
+- `make play-mt32-aros`: a listening test. AROS plays eight well-known openings, written for the MT-32's instruments, through the
+  converter to `MIDIHub Synth` ([how](midi-play.md#listening-test)). It judges nothing: somebody has to listen.
 - `make mt32-m68k`: compiles the service for m68k; it was not run there.
 - Not tried: too little memory, and the MetaMake target in a full AROS build (its expansion was checked).
 
@@ -226,7 +229,7 @@ never copied into the converter. Terms were read in the packages themselves on 2
 
 | Material | For the MT-32 | Terms | Reservations |
 | --- | --- | --- | --- |
-| Our own messages and tunes | Whatever a test needs | MIT | To be written |
+| Our own messages and tunes | Whatever a test needs | MIT | [`tools/mt32-classics.py`](../tools/mt32-classics.py): works in the public domain, arranged here; factory timbres only |
 | **[Betrayed Alliance, Book 1](https://github.com/Slattstudio/BetrayedAllianceBook1)** 1.3.3.1, a new game for Sierra's SCI0 | 48 of 49 sounds have parts for it; loads 64 timbres of its own | MIT with a clause on the author's name (`Docs/LICENSE.TXT`); source included | The package also holds Sierra's interpreter and drivers (`SCIV.EXE`, `*.DRV`), which its author cannot license: leave them out. Ask whether the timbres are all original |
 | Lure of the Temptress | Loads timbres, patches and drums | Free to distribute with its licence; no fee for the game; changes must be marked | Not open source. Engine: ScummVM, GPL |
 | Beneath a Steel Sky | Loads patches | As above | As above |

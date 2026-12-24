@@ -33,7 +33,7 @@ HEADERS = include/netmidi/limits.h include/netmidi/ports.h include/netmidi/text.
           ports/aros/midihub/netmidid.h \
           ports/aros/camd_bridge.h
 
-.PHONY: fuzz test test-mt32 test-mt32-aros mt32-m68k test-blemidi-class test-components test-discovery check-patches test-network test-synth test-synth-fluid demo m68k synth-m68k clean
+.PHONY: fuzz test test-mt32 test-mt32-aros mt32-m68k test-smf play-m68k play-mt32-aros test-blemidi-class test-components test-discovery check-patches test-network test-synth test-synth-fluid demo m68k synth-m68k clean
 
 test-components:
 	CC='$(CC)' CFLAGS='$(CFLAGS)' python3 tools/check-netmidi-components.py
@@ -42,8 +42,9 @@ test-components:
 test-discovery:
 	CC='$(CC)' tools/test-discovery-fixtures.sh
 
-test: test-components test-discovery build/config-test build/protocol-test build/applemidi-test build/blemidi-class-test build/routes-test build/mt32-memory-test build/mt32gm-test build/ump-test build/midici-test build/midici-concurrency-test build/netmidi2-test build/camd-endpoint-core-test build/camd-provider-contract-test build/camd-legacy-driver-adapter-test build/camd-legacy-port-refs-test build/camd-native-event-queue-test build/camd-native-event-pump-test build/camd-native-event-worker-test build/camd-native-worker-fanout-test build/camd-legacy-output-backend-test build/camd-identity-map-test build/camd-identity-file-test build/camd-identity-store-recovery-test build/camd-legacy-identity-set-test build/camd-app-endpoint-test
+test: test-components test-discovery build/config-test build/protocol-test build/applemidi-test build/blemidi-class-test build/routes-test build/smf-test build/mt32-memory-test build/mt32gm-test build/ump-test build/midici-test build/midici-concurrency-test build/netmidi2-test build/camd-endpoint-core-test build/camd-provider-contract-test build/camd-legacy-driver-adapter-test build/camd-legacy-port-refs-test build/camd-native-event-queue-test build/camd-native-event-pump-test build/camd-native-event-worker-test build/camd-native-worker-fanout-test build/camd-legacy-output-backend-test build/camd-identity-map-test build/camd-identity-file-test build/camd-identity-store-recovery-test build/camd-legacy-identity-set-test build/camd-app-endpoint-test
 	./build/protocol-test
+	./build/smf-test
 	./build/applemidi-test
 	./build/config-test
 	./build/blemidi-class-test
@@ -304,6 +305,22 @@ test-mt32: build/mt32-memory-test build/mt32-memory-sanitized build/mt32gm-test 
 test-mt32-aros:
 	tools/mt32-service-hosted.sh $(AROS_PAIR)
 
+# The reader behind MIDIHubPlay (docs/midi-play.md).
+build/smf-test build/smf-sanitized: tests/smf.c src/smf.c include/midihub/smf.h
+	mkdir -p build
+	$(CC) $(CPPFLAGS) $(if $(findstring sanitized,$@),$(SANITIZE),$(CFLAGS)) -o $@ tests/smf.c src/smf.c
+
+test-smf: build/smf-test build/smf-sanitized
+	./build/smf-test
+	./build/smf-sanitized
+
+# Opens AROS and plays eight well-known openings through the converter, to be heard.
+# PLAY_FLAGS=--silent only counts messages.
+play-mt32-aros:
+	mkdir -p build
+	python3 tools/mt32-classics.py build/mt32-classics.mid
+	tools/midi-play-hosted.sh $(PLAY_FLAGS) build/mt32-classics.mid $(AROS_PAIR)
+
 # Test the actual AROS class, including the pending codec follow-up #1735,
 # rather than maintaining a second codec here. Override for another tree.
 BTMIDI_CLASS ?= $(firstword $(wildcard build/btmidi-codec/rom/bluetooth/classes/btmidi $(HOME)/AROS-btmidi/rom/bluetooth/classes/btmidi) $(HOME)/AROS/rom/bluetooth/classes/btmidi)
@@ -346,6 +363,12 @@ test-synth-fluid: build/synth-render-fluid
 synth-m68k: build/synth-render-m68k
 
 mt32-m68k: build/MIDIHubMT32-m68k
+
+play-m68k: build/MIDIHubPlay-m68k
+
+build/MIDIHubPlay-m68k: ports/aros/midi_play.c src/smf.c include/midihub/smf.h
+	mkdir -p build
+	$(M68K_CC) $(CPPFLAGS) $(M68K_CFLAGS) -o $@ ports/aros/midi_play.c src/smf.c
 
 build/MIDIHubMT32-m68k: ports/aros/mt32_service.c ports/aros/mt32_control.h $(MT32GM_SOURCES) \
                         $(wildcard src/mt32gm_*.def) include/midihub/mt32gm.h include/midihub/mt32.h
