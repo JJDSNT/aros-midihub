@@ -17,7 +17,7 @@ Each statement about a device names its source. A **decision** is ours, not a fa
 | D | Roland, *D-110 Owner's Manual* |
 | SC | Roland, *SC-55 Owner's Manual*; its MIDI implementation is version 1.00, 24 January 1991 |
 | GM | MIDI Manufacturers Association, *General MIDI System Level 1*, MMA0007 / RP003, 1991, 1994 |
-| MA | MIDI Association web pages *Summary of MIDI 1.0 Messages* and *MIDI 1.0 Control Change Messages* |
+| M1 | MIDI Manufacturers Association, *MIDI 1.0 Detailed Specification*, document version 4.2.1, edition 96.1; page numbers as printed |
 
 The CM-32L is a compatible module with the same model number for SysEx (CM p.25). It is used where it is more
 explicit than the MT-32's manual; where the two disagree, the MT-32's manual applies and the difference is noted.
@@ -74,9 +74,10 @@ channels. With power-on settings, channel numbers are unchanged.
 
 - Pan has 15 positions. From left to right they are the control values 119-127, 111-118, 102-110, 94-101, 85-93,
   77-84, 68-76, **60-67 (centre)**, 51-59, 43-50, 34-42, 26-33, 17-25, 9-16, 0-8 (CM p.15).
-- GM-side pan runs the other way: 0 left, 64 centre, 127 right (SC p.74). Roland itself notes that the two are opposite (SC p.32).
+- GM-side pan runs the other way: 0 left, 64 centre, 127 right (M1 p.13; SC p.74). Roland itself notes that the two are opposite (SC p.32).
 - Bender range in GM is ±2 semitones until it is changed (GM p.3). It is changed with controls 101 = 0, 100 = 0,
-  then 6 = semitones; fine tuning is parameter 1, 14 bits, 8192 in the centre and ±100 cents (MA, table 3a).
+  then 6 = semitones; fine tuning is parameter 1, 14 bits, 8192 in the centre and ±100 cents (M1 p.18). Both numbers should be sent each time (M1 p.17).
+- A receiver need not know All Notes Off, and individual note offs should come first (M1 p.24).
 
 **Decisions.**
 
@@ -85,7 +86,7 @@ channels. With power-on settings, channel numbers are unchanged.
    That the scale is linear is **unconfirmed**; volume 100 of 127 gives 79 of 100, and the manual's pictures show 80 (M p.19).
 3. The three controls of the bender range are not forwarded one by one; each new value is sent as a complete sequence.
 4. Control 121 is sent as the four messages that it stands for, so that it cannot reset more in the
-   synthesizer than it does in the MT-32. Controls 124-127 are sent as 123.
+   synthesizer than it does in the MT-32. Controls 123-127 are sent as a note off for each note that the part holds, and then 123.
 5. Key shift is added after the key has been moved into 12-108, and a result outside 0-127 is moved by octaves. The order is **unconfirmed**.
 6. A note off uses the key that its note on had in the output, also when the settings have changed in between.
 7. What the MT-32 does not recognise is dropped, as are messages on channels without a part. Active
@@ -213,4 +214,3 @@ For the owner or a device. The first three matter most for the result.
 9. Standard pitch: M p.16 gives 442 Hz and a range of 427.5-452.6 Hz, MI p.12 a range of 432.1-457.6 Hz. Master tune is not converted.
 10. Whether CM-32L music, with sounds on keys 76-108 (CM p.13), should be supported as an option.
 11. The D-50 address map in MI p.14-15 does not say with which model number it is used. It is not supported.
-12. The *MIDI 1.0 Detailed Specification* itself was not available without an account; MA was used instead.

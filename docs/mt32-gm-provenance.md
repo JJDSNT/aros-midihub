@@ -23,7 +23,7 @@ notably the bender range at power-on and the order of the rhythm sounds r01-r30.
 
 ## Sources
 
-Downloaded on 2026-12-24. The manuals are image scans and were read by eye. None is in the repository.
+Downloaded on 2026-12-24, except M1. The manuals are image scans and were read by eye. None is in the repository.
 
 | Tag | File | SHA-256 | Pages read |
 | --- | --- | --- | --- |
@@ -32,13 +32,14 @@ Downloaded on 2026-12-24. The manuals are image scans and were read by eye. None
 | D | `.../D-110_OM.pdf` | `ce2783d923e5037c6c1d2ed2b264dfd9549b55f3abdbb3d795f39513f2cefe71` | p.78, 102 |
 | SC | `.../SC-55_OM.pdf` | `85173d3f26762a7301f89adba26c6252578c6dc7edd52af81658fadd718836e9` | p.31-34, 74 |
 | GM | RP-003, linked from `midi.org/general-midi-level-1` | `ba09e13069ce3ad79989c3abc1d70c8f1e8ce3e3dd1097d9c241d6665e152bac` | all |
-| MA | `midi.org/summary-of-midi-1-0-messages`, `midi.org/midi-1-0-control-change-messages` | web pages | tables 1 and 3a |
+| M1 | `M1_v4-2-1_MIDI_1-0_Detailed_Specification_96-1-4.pdf`, the project owner's own copy | `93cbd078d9f57cd5b20349bbd08fd877f057a74e61cf923a7cec5f1b65bc80c4` | p.10, 13, 17-20, 24-26, 33-35 |
 
 - `CM-64_OM.pdf` (p.10-11) and `D-20_OM.pdf` were also downloaded, to look for the order of the rhythm sounds. The CM-64's list is like the CM-32L's; the D-20's was not read.
 - Small overview images of the MT-32, CM-32L, CM-64, D-110 and SC-55 manuals were made to find pages.
 - The SC-55's own table of MT-32 sounds (p.69) was left unread on purpose: it is Roland's arrangement of a GM-era module for the same task.
 - GM: the page gives a direct link to the file, and also invites readers to join for downloads. The file opened without an account.
-- The *MIDI 1.0 Detailed Specification* asks for an account, and was not downloaded.
+- M1 asks for an account at `midi.org`, so it was not downloaded; the owner named his copy on the same day. Before that, two public pages of `midi.org` were read
+  (*Summary of MIDI 1.0 Messages*, *MIDI 1.0 Control Change Messages*); no statement rests on them.
 
 ## Contact with excluded material
 
@@ -58,4 +59,4 @@ Chosen from names only, **without listening**. They were not compared with any o
 ## Test material
 
 All messages in `tests/mt32_memory.c` and `tests/mt32gm.c` were written for the tests, from the specification, and are under the project's
-MIT licence. Three SysEx examples are short byte strings printed in Roland's manuals (MI p.12-13, CM p.29). No music or data from a game was used.
+MIT licence. Three SysEx examples are short byte strings printed in Roland's manuals (MI p.11, p.13, CM p.29). No music or data from a game was used.
