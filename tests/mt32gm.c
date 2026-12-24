@@ -406,6 +406,82 @@ static void reported(void)
     CHECK(converts("c1 72, 91 30 40", "c1 76, 91 30 40"));
 }
 
+/* Load timbre 1 with a name, play it on part 1 and on the rhythm key 52, which has no sound of
+ * its own, and compare both choices. */
+static void named(const char *name, enum mh_mt32gm_kind kind, unsigned instrument,
+                  enum mh_mt32gm_kind key_kind, unsigned key)
+{
+    uint8_t timbre[246] = {0};
+    static const uint8_t patch[2] = {2, 0};
+    char expected[32], padded[11];
+
+    sprintf(padded, "%-10s", name);
+    memcpy(timbre, padded, 10);
+    start(NULL);
+    set(0x080000, timbre, sizeof(timbre));
+    set(0x030000, patch, 2);
+    set1(0x030200, 0);
+    clear();
+    CHECK(converts("91 40 40, 91 41 40", "91 40 40, 91 41 40"));
+    CHECK(told == 1 && reports[0].kind == kind && reports[0].choice == instrument);
+    CHECK(strcmp(reports[0].name, padded) == 0 && reports[0].number == 0);
+    CHECK(gm.sent[0].instrument == (int)instrument);
+    sprintf(expected, "99 %02x 40", key);
+    CHECK(converts("99 34 40", key ? expected : ""));
+    CHECK(told == 2 && reports[1].kind == key_kind && reports[1].choice == key);
+}
+
+static void custom_names(void)
+{
+    static const struct {
+        const char *word[2];
+        int instrument, key;
+    } rules[] = {
+#define MT32_WORDS(first, second, instrument, key) {{first, second}, instrument, key},
+#include "../src/mt32gm_names.def"
+#undef MT32_WORDS
+    };
+    const enum mh_mt32gm_kind name = MH_MT32GM_CUSTOM_NAME, words = MH_MT32GM_CUSTOM_WORDS,
+                              none = MH_MT32GM_CUSTOM_DEFAULT;
+    static const uint8_t half[5] = "Flute";
+    unsigned i, j;
+
+    for (i = 0; i < sizeof(rules) / sizeof(rules[0]); ++i) {
+        CHECK(rules[i].instrument >= 1 && rules[i].instrument <= 128);
+        CHECK(rules[i].key == 0 || (rules[i].key >= 35 && rules[i].key <= 81));
+        CHECK(rules[i].word[0][0] && strlen(rules[i].word[0]) + strlen(rules[i].word[1]) < 32);
+        for (j = 0; j < i; ++j)
+            CHECK(strcmp(rules[i].word[0], rules[j].word[0]) || strcmp(rules[i].word[1], rules[j].word[1]));
+    }
+
+    named("Str Sect 2", name, 50, none, 0);
+    named("STRSECT2", name, 50, none, 0);
+    named("Str Sect 7", name, 49, none, 0);
+    named("My Trumpet", words, 57, none, 0);
+    named("BigTrumpet", words, 57, none, 0);
+    named("Trumpeter", none, 1, none, 0);          /* only whole words */
+    named("BassDrum", words, 117, words, 36);      /* two words before one: not a bass */
+    named("BASSDRUM", words, 117, words, 36);
+    named("Fat Snare3", words, 119, words, 38);
+    named("OpenHi Hat", words, 119, name, 46);     /* the name of a rhythm sound */
+    named("Open Hat", words, 119, words, 46);
+    named("Hand Clap", words, 119, name, 39);
+    named("Low Tom", words, 118, words, 41);
+    named("FluteHarp", none, 1, none, 0);          /* they disagree */
+    named("Glimmer", none, 1, none, 0);
+    named("12 34 !!", none, 1, none, 0);
+    named("", none, 1, none, 0);
+
+    /* A name that has not arrived whole tells nothing; the factory sound below remains. */
+    start(NULL);
+    CHECK(set(0x040000, half, 5) == MH_MT32_WRITTEN && used == 0);
+    CHECK(converts("91 40 40", "91 40 40"));
+    CHECK(told == 1 && reports[0].kind == MH_MT32GM_EDITED && reports[0].choice == 37);
+    /* The rest arrives: the part changes at once. */
+    CHECK(set(0x040005, (const uint8_t *)"     ", 5) == MH_MT32_WRITTEN);
+    CHECK(strcmp(output, "c1 49") == 0);
+}
+
 static uint32_t seed = 7;
 
 static unsigned any(unsigned limit)
@@ -457,6 +533,7 @@ int main(void)
     faults();
     tune();
     reported();
+    custom_names();
     random_stream();
     printf("mt32gm: %u checks passed\n", checks);
     return 0;

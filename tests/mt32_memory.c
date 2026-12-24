@@ -173,9 +173,10 @@ static void areas(void)
     /* Timbres in use: the last part, and two parts in one message. */
     CHECK(set(0x040d3a, timbre, 246) == MH_MT32_WRITTEN);
     CHECK(memcmp(mt32.timbre_in_use[7].data, timbre, 246) == 0);
-    CHECK(mt32.timbre_in_use[7].factory == 122);
+    CHECK(mh_mt32_timbre_factory(&mt32.timbre_in_use[7]) == MH_MT32_NOT_FACTORY);
     CHECK(set(0x040175, timbre, 2) == MH_MT32_WRITTEN);
     CHECK(mt32.timbre_in_use[0].data[245] == 'M' && mt32.timbre_in_use[1].data[0] == 'y');
+    CHECK(mh_mt32_timbre_factory(&mt32.timbre_in_use[0]) == 68);
 
     /* The timbre in use by channel: part 3 is on channel 4, device 3. */
     CHECK(set_as(3, 0x020000, timbre, 246) == MH_MT32_WRITTEN);

@@ -1,8 +1,9 @@
 # Optional MT-32 to General MIDI converter
 
-**Status:** MT0 is written and [awaits the owner's review](mt32-gm-specification.md). MT1 is done, except for
-a run on a big-endian host, and so is MT2 as a core without a program around it: `make test-mt32`.
-**Nobody has listened to the result yet.** Optional: no existing milestone depends on it.
+**Status:** MT0 is written and [awaits the owner's review](mt32-gm-specification.md). The core of
+MT1, MT2 and MT4 is written and passes its tests on a little-endian host: `make test-mt32`. Still missing: a run on a
+big-endian host (MT1), a program that loads its own sounds (MT4), and all of MT3 and MT5, so it cannot be used
+in AROS yet. **Nobody has listened to the result.** Optional: no existing milestone depends on it.
 Requested by the project owner on 2026-12-24.
 
 Music written for the Roland MT-32 plays with wrong instruments on a General MIDI (GM)

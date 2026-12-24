@@ -111,6 +111,16 @@ int mh_mt32_timbre_received(const struct mh_mt32_timbre *timbre)
     return 0;
 }
 
+int mh_mt32_timbre_factory(const struct mh_mt32_timbre *timbre)
+{
+    size_t i;
+
+    for (i = 0; i < MH_MT32_TIMBRE_SIZE; ++i)
+        if (!(timbre->known[i / 8] & 1u << (i % 8)))
+            return timbre->factory;
+    return MH_MT32_NOT_FACTORY;
+}
+
 int mh_mt32_timbre_name(const struct mh_mt32_timbre *timbre, char name[MH_MT32_NAME_SIZE + 1])
 {
     size_t i;

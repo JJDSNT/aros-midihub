@@ -9,7 +9,9 @@
 
 enum mh_mt32gm_kind {
     MH_MT32GM_POOR,          /* a factory sound without a good equivalent */
-    MH_MT32GM_CUSTOM_DEFAULT,/* a sound loaded by the program; the default was taken */
+    MH_MT32GM_CUSTOM_NAME,   /* a sound loaded by the program, with the name of a factory sound */
+    MH_MT32GM_CUSTOM_WORDS,  /* the same, chosen by words in its name */
+    MH_MT32GM_CUSTOM_DEFAULT,/* the same, but its name tells nothing; the default was taken */
     MH_MT32GM_EDITED,        /* a factory sound changed by the program; the original's was taken */
     MH_MT32GM_RHYTHM_SOUND   /* one of the rhythm sounds r01-r30: which one is not known */
 };
@@ -37,6 +39,12 @@ extern const struct mh_mt32gm_options mh_mt32gm_defaults;
 typedef void (*mh_mt32gm_send)(void *user, const uint8_t *message, size_t length);
 typedef void (*mh_mt32gm_tell)(void *user, const struct mh_mt32gm_report *report);
 
+/* The choice for a custom timbre, kept while its contents are the same. */
+struct mh_mt32gm_choice {
+    uint32_t id;             /* of the timbre, + 1 */
+    uint8_t kind, choice;
+};
+
 /* What the synthesizer was last told about a part. */
 struct mh_mt32gm_sent {
     int instrument, volume, pan, bender_range, fine_tune;
@@ -51,6 +59,8 @@ struct mh_mt32gm {
     struct mh_mt32gm_sent sent[MH_MT32_ALL_PARTS];
     uint8_t held[MH_MT32_ALL_PARTS][128]; /* the GM key + 1 that sounds for a key */
     uint8_t parameter[MH_MT32_ALL_PARTS][2];
+    struct mh_mt32gm_choice part_choice[MH_MT32_PARTS];
+    struct mh_mt32gm_choice key_choice[MH_MT32_TIMBRES];
     uint8_t told_factory[24];
     uint32_t told_part[MH_MT32_PARTS];
     uint32_t told_timbre[MH_MT32_TIMBRES];

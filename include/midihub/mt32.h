@@ -91,6 +91,10 @@ unsigned mh_mt32_channel(const struct mh_mt32 *mt32, unsigned part);
 /* Nonzero when any byte of the timbre has been received. */
 int mh_mt32_timbre_received(const struct mh_mt32_timbre *timbre);
 
+/* The factory timbre that it began as, as in the field; MH_MT32_NOT_FACTORY too when every byte
+ * has been replaced. */
+int mh_mt32_timbre_factory(const struct mh_mt32_timbre *timbre);
+
 /* The name with a zero at the end, unprintable letters as '?'. Returns 0, and an empty name,
  * unless all ten letters have been received. */
 int mh_mt32_timbre_name(const struct mh_mt32_timbre *timbre, char name[MH_MT32_NAME_SIZE + 1]);

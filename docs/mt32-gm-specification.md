@@ -96,7 +96,7 @@ channels. With power-on settings, channel numbers are unchanged.
 
 - Keys 24-87 are recognised, others ignored (MI p.7). (On the CM-32L 24-108, CM p.24.)
 - Each key has a setup: sound, level, pan and reverb (MI p.12, M p.26). The sounds and keys at power-on are in
-  M p.13; the 30 keys and sounds are repeated in our table. The other keys have no sound.
+  M p.13; our table repeats them: 30 sounds on 34 keys. The other keys have no sound.
 - These sounds ignore note off (CM p.13).
 - The same controls are recognised as for the other parts, except pan (MI p.7-8). Pan and program change are ignored (CM p.15, p.14).
 - Key 44 is an **open** hi-hat, "Open Hi Hat 2" (M p.13). In GM, 44 is the pedal hi-hat (GM p.6).
@@ -180,16 +180,17 @@ Table: [`src/mt32gm_rhythm.def`](../src/mt32gm_rhythm.def), chosen in the same w
 
 ## 7. Sounds loaded by a program
 
-A custom timbre has no certain equivalent, so each one is reported when first played, with what was chosen and why. In order:
+A custom timbre has no certain equivalent, so each one is reported when first played, with what was chosen and why. This includes a sound with the name of a factory one, which can sound different. In order:
 
-1. its name, without case, spaces, signs and digits, is that of a factory timbre: that one's entry;
-2. words of its name are in our list, [`src/mt32gm_names.def`](../src/mt32gm_names.def). Rules with more words come first. If rules
-   that match equally well disagree, none is used;
-3. a factory timbre that was changed without a new name: the entry of the original;
+1. its name is that of a factory timbre, without regard to case, spaces and signs: that one's entry. If none fits, digits are left out too, and the first that
+   fits is taken;
+2. words of its name are in our list, [`src/mt32gm_names.def`](../src/mt32gm_names.def). Only whole words count. Lines with two words come first.
+   If lines with the same number of words disagree, none is used;
+3. it began as a factory timbre, of which some parameters were changed: the entry of the original;
 4. otherwise the **default**: Acoustic Grand Piano (GM 1), which dies away by itself, so that a wrong choice does not drone.
    The user of the core can choose another.
 
-For a rhythm key: rule 2 with the key of the list; else the factory sound of that key, if it has one; else silence.
+For a rhythm key: rule 1 with the names of the rhythm sounds; rule 2 with the key of the list; else the factory sound of that key, if it has one; else silence.
 
 A rhythm key that a program sets to a factory sound r01-r30 cannot be converted with certainty: no source gives the *order* of the 30 sounds.
 The D-110's list (D p.78) has 63 other sounds. Such a key keeps its factory sound, or silence, and is reported.

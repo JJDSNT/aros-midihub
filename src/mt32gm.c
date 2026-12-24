@@ -29,6 +29,35 @@ static const struct entry rhythm_keys[MH_MT32_KEYS] = {
 #undef MT32_KEY
 };
 
+struct named {
+    const char *name;
+    uint8_t choice;
+};
+
+static const struct named instrument_names[] = {
+#define MT32_TIMBRE(number, name, choice, grade, reason) {name, choice},
+#include "mt32gm_instruments.def"
+#undef MT32_TIMBRE
+};
+
+static const struct named key_names[] = {
+#define MT32_KEY(key, name, choice, grade, reason) {name, choice},
+#include "mt32gm_rhythm.def"
+#undef MT32_KEY
+};
+
+/* Section 7, rule 2. */
+static const struct words {
+    const char *word[2];
+    uint8_t instrument, key;
+} word_rules[] = {
+#define MT32_WORDS(first, second, instrument, key) {{first, second}, instrument, key},
+#include "mt32gm_names.def"
+#undef MT32_WORDS
+};
+
+#define COUNT(array) (sizeof(array) / sizeof((array)[0]))
+
 static unsigned at_most(unsigned value, unsigned limit)
 {
     return value < limit ? value : limit;
@@ -55,22 +84,134 @@ static void send_parameter(struct mh_mt32gm *gm, unsigned part, unsigned number,
 
 /* ---- the choice of a sound ---- */
 
+static int is_upper(char c) { return c >= 'A' && c <= 'Z'; }
+static int is_lower(char c) { return c >= 'a' && c <= 'z'; }
+static int is_digit(char c) { return c >= '0' && c <= '9'; }
+static char lower(char c) { return is_upper(c) ? (char)(c - 'A' + 'a') : c; }
+
+/* Equal, without regard to case, spaces and signs, and to digits unless they are wanted. */
+static int same_name(const char *a, const char *b, int digits)
+{
+    for (;;) {
+        while (*a && !is_upper(*a) && !is_lower(*a) && !(digits && is_digit(*a)))
+            ++a;
+        while (*b && !is_upper(*b) && !is_lower(*b) && !(digits && is_digit(*b)))
+            ++b;
+        if (lower(*a) != lower(*b))
+            return 0;
+        if (!*a)
+            return 1;
+        ++a;
+        ++b;
+    }
+}
+
+/* Whether word, in small letters, is a word of name. A word ends where the letters end, or
+ * where a small letter is followed by a capital one: BassDrum has two. */
+static int has_word(const char *name, const char *word)
+{
+    size_t length = strlen(word), i;
+
+    while (*name) {
+        size_t end = 0;
+
+        while (is_upper(name[end]) || is_lower(name[end])) {
+            ++end;
+            if (is_lower(name[end - 1]) && is_upper(name[end]))
+                break;
+        }
+        if (end == length) {
+            for (i = 0; i < end && lower(name[i]) == word[i]; ++i)
+                ;
+            if (i == end)
+                return 1;
+        }
+        name += end ? end : 1;
+    }
+    return 0;
+}
+
+static int fits(const char *name, const struct words *rule)
+{
+    char joined[32];
+
+    if (has_word(name, rule->word[0]) && (!rule->word[1][0] || has_word(name, rule->word[1])))
+        return 1;
+    strcpy(joined, rule->word[0]);
+    strcat(joined, rule->word[1]);
+    return same_name(name, joined, 0);
+}
+
+/* Section 7, rules 1 and 2, for a part or for a rhythm key. Returns 0 when the name tells nothing. */
+static int choose_by_name(const char *name, int key, struct mh_mt32gm_choice *result)
+{
+    const struct named *names = key ? key_names : instrument_names;
+    size_t count = key ? COUNT(key_names) : COUNT(instrument_names);
+    int digits, words;
+    size_t i;
+
+    if (same_name(name, "", 0))
+        return 0;
+    result->kind = MH_MT32GM_CUSTOM_NAME;
+    for (digits = 1; digits >= 0; --digits)
+        for (i = 0; i < count; ++i)
+            if (same_name(name, names[i].name, digits)) {
+                result->choice = names[i].choice;
+                return 1;
+            }
+    result->kind = MH_MT32GM_CUSTOM_WORDS;
+    for (words = 2; words > 0; --words) {
+        unsigned found = 0;
+
+        for (i = 0; i < COUNT(word_rules); ++i) {
+            const struct words *rule = &word_rules[i];
+            unsigned choice = key ? rule->key : rule->instrument;
+
+            if (choice == 0 || (rule->word[1][0] ? 2 : 1) != words || !fits(name, rule))
+                continue;
+            if (found && found != choice)
+                return 0;           /* they disagree: nothing is certain enough */
+            found = choice;
+        }
+        if (found) {
+            result->choice = (uint8_t)found;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/* The same from what was found before. choice is 0 when the name tells nothing. */
+static const struct mh_mt32gm_choice *name_choice(struct mh_mt32gm_choice *kept,
+                                                  const struct mh_mt32_timbre *timbre, int key)
+{
+    char name[MH_MT32_NAME_SIZE + 1];
+
+    if (kept->id != timbre->id + 1) {
+        kept->id = timbre->id + 1;
+        if (!mh_mt32_timbre_name(timbre, name) || !choose_by_name(name, key, kept))
+            kept->choice = 0;
+    }
+    return kept;
+}
+
 /* The instrument for the part's timbre; report->kind only counts when it returns nonzero. */
-static int choose_instrument(const struct mh_mt32gm *gm, unsigned part,
+static int choose_instrument(struct mh_mt32gm *gm, unsigned part,
                              struct mh_mt32gm_report *report)
 {
     const struct mh_mt32_timbre *timbre = &gm->mt32.timbre_in_use[part];
-    int factory = timbre->factory;
+    const struct mh_mt32gm_choice *found;
+    int factory = mh_mt32_timbre_factory(timbre);
 
     memset(report, 0, sizeof(*report));
     report->part = part;
     report->choice = gm->options.instrument;
-    if (factory >= MH_MT32_FACTORY_RHYTHM) {
+    if (factory >= MH_MT32_FACTORY_RHYTHM && !mh_mt32_timbre_received(timbre)) {
         report->kind = MH_MT32GM_RHYTHM_SOUND;
         report->number = (unsigned)(factory - MH_MT32_FACTORY_RHYTHM) + 1;
         return 1;
     }
-    if (factory >= 0) {
+    if (factory >= 0 && factory < MH_MT32_FACTORY_RHYTHM) {
         report->number = (unsigned)factory + 1;
         report->choice = instruments[factory].choice;
         report->kind = MH_MT32GM_POOR;
@@ -78,15 +219,22 @@ static int choose_instrument(const struct mh_mt32gm *gm, unsigned part,
             return instruments[factory].grade == POOR;
     }
     mh_mt32_timbre_name(timbre, report->name);
-    report->kind = factory >= 0 ? MH_MT32GM_EDITED : MH_MT32GM_CUSTOM_DEFAULT;
+    found = name_choice(&gm->part_choice[part], timbre, 0);
+    if (found->choice) {
+        report->kind = (enum mh_mt32gm_kind)found->kind;
+        report->choice = found->choice;
+    } else {
+        report->kind = factory >= 0 ? MH_MT32GM_EDITED : MH_MT32GM_CUSTOM_DEFAULT;
+    }
     return 1;
 }
 
 /* The same for a rhythm key, 24-87. */
-static int choose_key(const struct mh_mt32gm *gm, unsigned key, struct mh_mt32gm_report *report)
+static int choose_key(struct mh_mt32gm *gm, unsigned key, struct mh_mt32gm_report *report)
 {
     unsigned index = key - MH_MT32_FIRST_KEY;
     unsigned number = gm->mt32.rhythm[index][MH_MT32_KEY_TIMBRE];
+    const struct mh_mt32gm_choice *found;
 
     memset(report, 0, sizeof(*report));
     report->part = MH_MT32_RHYTHM_PART;
@@ -102,7 +250,12 @@ static int choose_key(const struct mh_mt32gm *gm, unsigned key, struct mh_mt32gm
         return 1;
     }
     mh_mt32_timbre_name(&gm->mt32.timbre[number], report->name);
+    found = name_choice(&gm->key_choice[number], &gm->mt32.timbre[number], 1);
     report->kind = MH_MT32GM_CUSTOM_DEFAULT;
+    if (found->choice) {
+        report->kind = (enum mh_mt32gm_kind)found->kind;
+        report->choice = found->choice;
+    }
     return 1;
 }
 
@@ -449,6 +602,8 @@ void mh_mt32gm_begin(struct mh_mt32gm *gm)
     unsigned part;
 
     memset(gm->parameter, 127, sizeof(gm->parameter));   /* none selected */
+    memset(gm->part_choice, 0, sizeof(gm->part_choice));
+    memset(gm->key_choice, 0, sizeof(gm->key_choice));
     memset(gm->told_factory, 0, sizeof(gm->told_factory));
     memset(gm->told_part, 0, sizeof(gm->told_part));
     memset(gm->told_timbre, 0, sizeof(gm->told_timbre));
